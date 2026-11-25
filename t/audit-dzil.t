@@ -61,7 +61,7 @@ subtest 'dynamic old trees and XS prereqs' => sub {
     make_path(File::Spec->catdir($dir, 'old17'));
     write_file(File::Spec->catfile($dir, 'Example.xs'), "/* fixture */\n");
     my ($exit, $output) = run_cmd({}, $^X, $AUDIT, $dir);
-    is($exit, 1, 'packaging gaps fail');
+    is($exit, 1, 'missing packaging rules fail');
     like($output, qr/DZI200.*old17/,    'arbitrary old-number tree is checked');
     like($output, qr/DZI503.*XSLoader/, 'XSLoader is required for XS sources');
 };

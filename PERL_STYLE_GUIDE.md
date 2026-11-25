@@ -526,8 +526,8 @@ if you touch a line there that already has one, replace it.
 
 - **`backstop`** — use `fallback` for a mechanism that fires when the
   primary path fails, or `safeguard` for a protective limit.
-- **`gap`** — name what it is: a `caveat`, a `limitation`, or a `missing
-  case`.
+- **`gap`** / **`gaps`** — name what it is: a `caveat`, a `limitation`, or a
+  `missing case`.
 - **`iff`** — write `if and only if`, or reword to `only when` / `only if`.
 - **`kwarg`** / **`kwargs`** — write `named argument` / `named arguments`,
   or `key/value argument`.
@@ -537,8 +537,8 @@ if you touch a line there that already has one, replace it.
 Audit: `agent_scripts/audit-banned-words`. Its default scope is maintained
 code plus specifically named user documents, not every Markdown file. A line
 carrying the literal token `banned-words-ok` is skipped; use that only when
-quoting an external name you cannot change, or for a term of art used in its
-own field's sense (a daylight saving time gap).
+quoting an external name you cannot change, or when using standard fixed
+terms for things like daylight saving time gaps.
 
 ---
 
