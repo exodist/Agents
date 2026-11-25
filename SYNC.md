@@ -20,6 +20,16 @@ Present those actions to the user; do not apply them unasked.
 
 ---
 
+## 2026-11-25 — `gap` is a banned word
+
+**Action: re-copy `agent_scripts/audit-banned-words`, run it, and reword each
+new hit.**
+
+`gap` joins the banned terminology: write `caveat`, `limitation`, or `missing
+case` instead (`PERL_STYLE_GUIDE.md`, "Terminology"). A line where it is a term
+of art, such as a daylight saving time gap, takes the `banned-words-ok`
+marker.
+
 ## 2026-09-23 — Test runs are memory-capped
 
 **Action, database projects only: measure the suite's peak memory and state
