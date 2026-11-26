@@ -171,6 +171,12 @@ document from maintained code.
   that document is committed, public, or otherwise available to the reader.
   Restate necessary behavior in the POD or omit the reference.
 - `podchecker` must report zero errors and zero warnings.
+- Name the language of a large code example where practical: put
+  `=for highlighter language=<lang>` (for example `perl`, `sql`, `json`,
+  `bash`) on its own paragraph before the verbatim block, so renderers that
+  honor it (MetaCPAN, Review Helper) highlight it correctly. It applies to
+  the verbatim blocks after it until the next `=for highlighter`, so set it
+  again when the language changes. Leave short snippets and `C<...>` alone.
 
 POD placement and section ordering are Perl layout rules; see
 `PERL_STYLE_GUIDE.md` under "POD".
