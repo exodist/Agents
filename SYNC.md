@@ -20,6 +20,15 @@ Present those actions to the user; do not apply them unasked.
 
 ---
 
+## 2026-11-29 — AI/LLM policy: judging contributions
+
+**Action: re-copy `AI_AND_LLM_POLICY.md`.**
+
+The policy gains a section, "AI-assisted code, and judging contributions", and two TL;DR lines:
+projects under it contain AI-assisted code, AI-assisted work meets the same bar as human work
+without a promise of being bug free, low-effort work is rejected whatever produced it while AI
+involvement alone never is, and tickets and pull requests are not the place to debate AI use.
+
 ## 2026-11-25 — `gap` and `gaps` are banned words
 
 **Action: re-copy `agent_scripts/audit-banned-words`, run it, and reword each

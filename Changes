@@ -1,5 +1,7 @@
 {{$NEXT}}
 
+    - Say in the AI/LLM policy that low-effort work is rejected whatever produced it, AI involvement alone never is, and tickets are not the place to debate AI use.
+
     - Test on the owner's workstation lab by default when working there, using the distributed lab when asked or when a platform is missing.
 
     - Let IPX process modules report a caller's mistake at a trace passed in by the interface method, instead of confessing.
