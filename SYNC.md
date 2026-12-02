@@ -20,6 +20,17 @@ Present those actions to the user; do not apply them unasked.
 
 ---
 
+## 2026-12-01 — Discouraged writing structures
+
+**Action: on the next documentation work, check the prose it touches
+against `DISCOURAGED_WRITING_STRUCTURES.md` and rewrite what it finds.**
+
+A new shared document lists sentence and layout structures the owner keeps
+asking to have rewritten (a condition as the subject, possessive method
+references, method names without parentheses, telegraphic fragments,
+colon-packing, and more), each with fixes and a way to search for it. They
+are discouraged, not banned: keeping one needs a reason, given in the report.
+
 ## 2026-11-29 — AI/LLM policy: judging contributions
 
 **Action: re-copy `AI_AND_LLM_POLICY.md`.**

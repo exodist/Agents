@@ -88,7 +88,8 @@ For a project that opts into this repository:
 1. Read the project's complete entry document.
 2. Read this file for shared workflow and safety rules.
 3. Read only the shared documents this file names for the work being done:
-   `DOCUMENTATION.md` before writing or editing documentation in any form,
+   `DOCUMENTATION.md` and `DISCOURAGED_WRITING_STRUCTURES.md` before writing
+   or editing documentation or any other prose,
    the Perl guide for Perl edits, `TESTING.md` before test work,
    `CODE_REVIEW.md` before announcing a completed change,
    `DZIL_GUIDE.md` before packaging work, `DATABASES.md` only when a database

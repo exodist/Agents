@@ -1,0 +1,182 @@
+# DISCOURAGED_WRITING_STRUCTURES.md
+
+Sentence and layout structures the owner repeatedly asks to have rewritten.
+They apply to all prose: POD, Markdown, code comments, `Changes` entries,
+commit messages, and error messages. Read this with `DOCUMENTATION.md`
+before writing or editing any of them.
+
+These are discouraged, not banned. Keep one only when there is a reason:
+
+- it quotes something else that uses the structure,
+- it is a common phrase or term of art, or
+- it really does read more naturally than the rewrite.
+
+Most of the time none of those holds. When you keep one, name the reason in
+your report to the owner. Put no marker in the text itself.
+
+Each section shows the structure, a fix, and a way to search for it.
+
+---
+
+## 1. A condition as the subject
+
+The subject names a condition, and the verb names what follows from it. The
+reader has to unpack the condition before learning what happens.
+
+| Discouraged | Better |
+|---|---|
+| A NULL value matches no rows. | If the field is NULL, the handle finds no rows. |
+| An unknown argument croaks. | Croaks if given an unknown argument. |
+| A class that cannot be loaded croaks. | Croaks if the class cannot be loaded. |
+| A call without arguments returns the kept one. | With no arguments it returns the kept one. |
+| An error in a forked child is thrown on reading. | If the forked child fails, reading the results throws the error. |
+| The first type that claims a field wins. | When several types claim a field, the first one is used. |
+
+Lead with the condition (`If`, `When`, `With`, `Unless`) or name the real
+actor. Leave a sentence alone when its subject really is what acts: "The
+block commits when it returns."
+
+Search: sentences that start `A `, `An `, `Each `, `Every `, or `No ` and
+end in an outcome verb such as `croaks`, `dies`, `returns`, `matches`,
+`wins`, `fails`, or `is thrown`.
+
+## 2. Possessive method references
+
+Naming a method through its owner ("its", "the handle's") hides that it is a
+method and makes the reader work out the call.
+
+| Discouraged | Better |
+|---|---|
+| Call its C<clear> to query again. | Call C<clear()> to run the query again. |
+| The ORM's C<clear_cache> clears that. | C<clear_cache()> on the ORM clears that. |
+
+Name the method directly. Use the full call, such as `C<< $h->clear >>`,
+only when which object it is called on matters.
+
+Search: `its C<`, `'s C<`, and their Markdown forms such as `` its ` ``.
+
+## 3. Method and function names without parentheses
+
+In prose, write a method or function name with parentheses, `C<clear()>`
+or `` `clear()` ``, so it is obvious it is something you call. Code examples
+and full calls (`C<< $h->clear >>`) are unchanged.
+
+Search: `C<word>` where `word` is a known method or function name.
+
+## 4. Clipped verbs and dropped objects
+
+A noun used as a verb, or a verb missing its object, to save a word or two.
+
+| Discouraged | Better |
+|---|---|
+| to query again | to run the query again |
+| keeps the rows until C<clear> | keeps the rows until you call C<clear()> |
+| scan again after changing tables | run the scan again after changing tables |
+
+Spell the action out.
+
+Search: `to query`, `to scan`, `until C<`, `after C<`, and similar verbs
+made from nouns.
+
+## 5. Telegraphic fragments
+
+Fragments that drop the subject or verb and chain alternatives with `else`
+or `when`, as in a terse code comment.
+
+| Discouraged | Better |
+|---|---|
+| A Debug object when new got C<< debug => 1 >>, else undef. | This returns undef unless you passed C<< debug => 1 >> to C<new()>. When you did, it returns a L<...::Debug> object. |
+| by primary key, undef when there is none | undef is returned when no row with the primary key exists |
+
+Write whole sentences with a subject and a verb.
+
+Search: `, else `, `else undef`, and lines that begin with a noun phrase and
+contain no verb.
+
+## 6. Colon-packing
+
+One colon used to cram several clauses or facts into a single sentence.
+
+| Discouraged | Better |
+|---|---|
+| Row data is a hashref: a missing key was not fetched, an undef value is NULL. | Row data is a plain hashref of field names to values. A field the query did not fetch has no key. A field that is NULL has its key, with an undef value. |
+| writes only while views still holds what $post read, else returns undef | Writes only if the fields being changed still match what we last fetched. |
+
+Split the clauses into sentences. A colon that introduces a list or an
+example is fine.
+
+Search: lines with a colon followed by two or more comma-separated clauses.
+
+## 7. Vague stand-in subjects
+
+A sentence opens with `One`, `It`, `This`, or `That` and no clear referent,
+usually in a list item read on its own.
+
+| Discouraged | Better |
+|---|---|
+| One lasts until dropped. | A temporary view lasts until dropped. |
+
+Name the subject, especially at the start of a list item or NOTE.
+
+Search: list items and paragraphs that start with `One `, `It `, `This `, or
+`That `.
+
+## 8. Abstract summaries in place of plain meaning
+
+A compact, abstract phrase where a plain statement of what it does or means
+would be clearer.
+
+| Discouraged | Better |
+|---|---|
+| Each column carries what its spec gave it: a type to inflate through, and foreign keys to follow. | Has all the metadata needed for fields and foreign keys to work. |
+
+Say what the thing does for the reader, in their terms.
+
+Search: by reading. Watch for sentences that need a second pass.
+
+## 9. Repetition and over-explanation
+
+The general rule is in `DOCUMENTATION.md`. These are the forms it most often
+takes:
+
+- NOTES or paragraphs that restate text just above them.
+- Internal mechanics the reader does not need, such as how an object is
+  blessed or which private field holds what.
+- A long inline list where a link to the page that already lists it would do.
+- More notes than the reader needs. Keep the ones that change what they do.
+
+Search: by reading. Compare each NOTE with the section text above it.
+
+## 10. Grouped entries in examples
+
+Code examples put several hash entries, or a call's options and its block,
+on one line. One entry per line is easier to read and to change.
+
+```perl
+# Discouraged
+->fields({user_id => 'user_id', posts => [count => '*'], views => [sum => 'views']})
+
+my $views = $orm->txn(retry => 3, sub {
+    ...
+});
+
+# Better
+->fields({
+    user_id => 'user_id',
+    posts   => [count => '*'],
+    views   => [sum   => 'views'],
+})
+
+my $views = $orm->txn(
+    retry => 3,
+    sub {
+        ...
+    },
+);
+```
+
+A short hash or call that fits comfortably on one line, such as
+`{name => 'Ann'}`, stays on one line.
+
+Search: example lines holding three or more `=>` pairs, and calls that give
+options and a block on the same line.

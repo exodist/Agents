@@ -20,6 +20,9 @@ commit or `Changes` entry is required.
 - Prefer plain language, short sentences, and a structure the intended reader
   can scan quickly.
 - No emojis.
+- Avoid the structures in `DISCOURAGED_WRITING_STRUCTURES.md`, such as a
+  condition used as a sentence's subject, unless the reason it gives for
+  keeping one applies.
 - No semicolons in prose. Split the sentence, or join the parts with a comma
   or a word. A semicolon belongs only in code that needs one. In human writing
   it reads as stiff or pedantic, even when it is used correctly.
