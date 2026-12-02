@@ -26,9 +26,12 @@ no SYNOPSIS, and no examples.
 
 =head1 ATTRIBUTES AND METHODS
 
-A simple accessor gets one C<=item> per form it has, and one sentence: a
-getter, setter, accessor, counter, mutator, or incrementor (pick one) for
-attribute XYZ.
+A simple accessor gets one C<=item> per form it has, and one sentence that
+says what it returns, such as "Returns the name of the table as a string."
+An accessor that returns an object or a data structure names what it
+returns and anything it does to get it, such as "Returns the current
+L<Some::Connection>, making a new connection if there is none for this
+process."
 
 =over 4
 
@@ -36,7 +39,7 @@ attribute XYZ.
 
 =item $obj->attribute($val)
 
-Simple accessor for attribute C<attribute>.
+Returns the attribute's value. Given a value, sets it first.
 
 B<NOTES:>
 
@@ -64,6 +67,11 @@ two arguments. One obvious argument needs none. Give one
 example per argument that changes what the method does in a way that is not
 obvious, each with a 1-2 sentence note.
 
+The Arguments list numbers the ordered arguments (C<=item 1.> alone on its
+line, then the argument as its own paragraph) and bullets the named ones
+(C<=item * name =E<gt> $x - ...> on one line), in two lists, ordered first.
+POD cannot mix numbers and bullets in one list. Neither form renders bold.
+
 =item $ret = $obj->method($ordered1, $ordered2, named1 => $x, named2 => $y, ...)
 
 What it does, in 1-2 sentences.
@@ -72,13 +80,21 @@ B<Arguments:>
 
 =over 4
 
-=item $ordered1 - Required: Name.
+=item 1.
 
-=item $ordered2 - Required: Instance of L<Foo::Bar>.
+$ordered1 - Required: Name.
 
-=item named1 => $x - Optional: Instance of L<X::X>.
+=item 2.
 
-=item named2 => $y - Optional: What it changes.
+$ordered2 - Required: Instance of L<Foo::Bar>.
+
+=back
+
+=over 4
+
+=item * named1 => $x - Optional: Instance of L<X::X>.
+
+=item * named2 => $y - Optional: What it changes.
 
 =back
 

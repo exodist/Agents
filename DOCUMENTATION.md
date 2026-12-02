@@ -174,13 +174,19 @@ document from maintained code.
 - Put shared explanation in `DESCRIPTION` once and keep method and export
   entries short.
 - Follow the template's layout. `ATTRIBUTES AND METHODS` holds attribute
-  accessors (one line each) and public methods. A role lists what a
+  accessors and public methods. An accessor's one sentence says what it
+  returns ("Returns the name of the table as a string."), and for an object
+  or data structure names what it is and anything done to produce it. A role lists what a
   consuming class must write under a `REQUIRED METHODS` subheading.
 - Document public methods and exports only. Private (leading-underscore)
   methods get no POD entries.
 - Give a method an `Arguments` list only where its `=item` line and example
   leave something unclear: optional or named arguments, defaults, accepted
   shapes, or more than two arguments.
+- In an `Arguments` list, number the ordered arguments (`=item 1.` alone, the
+  argument as its own paragraph) and bullet the named ones (`=item * ...` on
+  one line), as two lists with the ordered first. POD cannot mix numbers and
+  bullets in one list, and neither form renders bold.
 - Number `NOTES` lists: `=item 1.` alone on its line, then the note as its
   own paragraph, so notes can be named by number and do not render bold.
 - Keep implementation detail out unless a caller would be surprised, such as

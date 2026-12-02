@@ -33,6 +33,8 @@ write under `REQUIRED METHODS`. Methods get at most three `=item` forms, an
 `Arguments` list only where the example leaves something unclear, and
 numbered `NOTES`. `DOCUMENTATION.md` adds "lead with code" for all
 documentation. `PERL_STYLE_GUIDE.md` and the checklist name the new sections.
+An accessor's sentence says what it returns, and `Arguments` lists number the
+ordered arguments and bullet the named ones.
 
 ## 2026-12-01 — Discouraged writing structures
 
