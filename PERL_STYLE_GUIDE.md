@@ -559,11 +559,9 @@ Within that document, keep the `TEMPLATE.pod` order:
 - `NAME`
 - `DESCRIPTION`
 - `SYNOPSIS`
-- `ATTRIBUTES` (for `Object::HashBase`-style classes)
+- `ATTRIBUTES AND METHODS` — one entry per attribute accessor and public
+  method, with a role's requirements under a `REQUIRED METHODS` subheading
 - `EXPORTS` — one entry per exported function
-- `PUBLIC METHODS` — one entry per public method
-- `PRIVATE METHODS` — one entry per private method (leading-underscore
-  convention)
 - `SOURCE`
 - `MAINTAINERS`
 - `AUTHORS`
@@ -581,16 +579,15 @@ Under it:
 - **Top of file** (after `use` statements, before the package does real
   work): `NAME`, `DESCRIPTION`, `SYNOPSIS`.
 - **Inline with code** (a POD block immediately above the relevant sub):
-  `EXPORTS` above each exported function, `PUBLIC METHODS` above each public
-  method, `PRIVATE METHODS` above each private method. Those are still the
-  headings used; the inline blocks are pieces of those sections, ordered by
-  code appearance.
+  `ATTRIBUTES AND METHODS` above each public method and `EXPORTS` above each
+  exported function. Those are still the headings used. The inline blocks
+  are pieces of those sections, ordered by code appearance.
 - **End of file**, under `__END__`: `SOURCE`, `MAINTAINERS`, `AUTHORS`,
   `COPYRIGHT`, and any other tail sections.
 
 Under the split layout, POD placement dictates the outer ordering of subs:
-the `EXPORTS` group comes before `PUBLIC METHODS`, which comes before
-`PRIVATE METHODS`. The within-group ordering rules above still apply.
+the `ATTRIBUTES AND METHODS` group comes before `EXPORTS`. The within-group
+ordering rules above still apply.
 
 Whichever layout a project uses, every file in it uses the same one.
 

@@ -278,15 +278,15 @@ Skip this section unless the project's entry documents opt into
 - [ ] All POD is under `__END__`, as one continuous document. No POD at the
       top of the file, none inline between subs.
 - [ ] Section order matches `TEMPLATE.pod`: `NAME`, `DESCRIPTION`,
-      `SYNOPSIS`, `ATTRIBUTES`, `EXPORTS`, `PUBLIC METHODS`,
-      `PRIVATE METHODS`, `SOURCE`, `MAINTAINERS`, `AUTHORS`, `COPYRIGHT`.
+      `SYNOPSIS`, `ATTRIBUTES AND METHODS`, `EXPORTS`, `SOURCE`,
+      `MAINTAINERS`, `AUTHORS`, `COPYRIGHT`.
 - [ ] Method/export entries ordered to match code appearance.
 
 **Split layout (project-declared):**
 
 - [ ] `NAME` / `DESCRIPTION` / `SYNOPSIS` at the top of the file.
-- [ ] `EXPORTS` / `PUBLIC METHODS` / `PRIVATE METHODS` inline, immediately
-      above the sub each documents.
+- [ ] `ATTRIBUTES AND METHODS` / `EXPORTS` inline, immediately above the
+      sub each documents.
 - [ ] `SOURCE` / `MAINTAINERS` / `AUTHORS` / `COPYRIGHT` under `__END__`.
 - [ ] Sub order follows POD grouping (exports, then public, then private).
 

@@ -20,6 +20,20 @@ Present those actions to the user; do not apply them unasked.
 
 ---
 
+## 2026-12-01 — Code-first POD template
+
+**Action: re-copy `templates/TEMPLATE.pod` to the project's `TEMPLATE.pod`,
+keeping any project-specific lines the project added. Move existing POD to
+the new layout on the next documentation work in each file, not all at once.**
+
+The template now leads with code. `ATTRIBUTES AND METHODS` replaces the
+separate `ATTRIBUTES`, `PUBLIC METHODS`, and `PRIVATE METHODS` sections, and
+private methods get no POD entries. A role lists what a consuming class must
+write under `REQUIRED METHODS`. Methods get at most three `=item` forms, an
+`Arguments` list only where the example leaves something unclear, and
+numbered `NOTES`. `DOCUMENTATION.md` adds "lead with code" for all
+documentation. `PERL_STYLE_GUIDE.md` and the checklist name the new sections.
+
 ## 2026-12-01 — Discouraged writing structures
 
 **Action: on the next documentation work, check the prose it touches

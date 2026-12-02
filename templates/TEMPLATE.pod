@@ -8,7 +8,7 @@ Module::Name - One-line summary.
 
 =head1 DESCRIPTION
 
-What this module is for.
+Brief 1-4 sentences explaining the module.
 
 =head1 SYNOPSIS
 
@@ -16,43 +16,107 @@ What this module is for.
 
     my $thing = Module::Name->new(...);
 
-=head1 ATTRIBUTES
+Lead with code: examples first, words only where the code does not show
+enough. End with C<For more details see L<...>.> when a manual covers the
+module. A project with a shared documentation schema links it here, and its
+examples use that schema.
 
-Object::HashBase slots. Drop this section for non-object modules.
+A module internal to the distribution has a one-line DESCRIPTION saying so,
+no SYNOPSIS, and no examples.
+
+=head1 ATTRIBUTES AND METHODS
+
+A simple accessor gets one C<=item> per form it has, and one sentence: a
+getter, setter, accessor, counter, mutator, or incrementor (pick one) for
+attribute XYZ.
 
 =over 4
 
-=item $val = $obj->attribute()
+=item $val = $obj->attribute
+
+=item $obj->attribute($val)
+
+Simple accessor for attribute C<attribute>.
+
+B<NOTES:>
+
+=over 4
+
+=item 1.
+
+Add NOTES only when the method has caveats. Keep each note to one brief
+sentence.
+
+=back
+
+NOTES lists number their items: C<=item 1.> alone on its line, then the
+note as its own paragraph. Notes can then be named by number, and they do
+not render bold.
+
+Any other method gets at most 3 C<=item> lines (the two most common forms,
+then a generic one), and only as many as it needs. List the ordered
+arguments and the required named ones, or C<%OPTS> past 5 arguments. After
+the C<=item> lines come 1-2 plain sentences on what it does, then the
+Arguments list, then examples. Give an
+Arguments list only where the C<=item> line and the example leave something
+unclear: optional or named arguments, defaults, accepted shapes, or more than
+two arguments. One obvious argument needs none. Give one
+example per argument that changes what the method does in a way that is not
+obvious, each with a 1-2 sentence note.
+
+=item $ret = $obj->method($ordered1, $ordered2, named1 => $x, named2 => $y, ...)
+
+What it does, in 1-2 sentences.
+
+B<Arguments:>
+
+=over 4
+
+=item $ordered1 - Required: Name.
+
+=item $ordered2 - Required: Instance of L<Foo::Bar>.
+
+=item named1 => $x - Optional: Instance of L<X::X>.
+
+=item named2 => $y - Optional: What it changes.
+
+=back
+
+    my $ret = $obj->method('name', $bar);
+
+B<NOTES:>
+
+=over 4
+
+=item 1.
+
+Add NOTES only when something may trip the reader up.
+
+=back
+
+=back
+
+A role puts the methods a consuming class must write under its own
+subheading, after the methods the role provides:
+
+=head2 REQUIRED METHODS
+
+=over 4
+
+=item $ret = $obj->required_method($arg)
+
+What the role calls it for, and what it must return.
 
 =back
 
 =head1 EXPORTS
 
-One entry per exported function. Drop this section when nothing is
-exported.
+Document exports the same way as methods, without C<< $obj-> >>. Drop this
+section when nothing is exported.
 
 =over 4
 
-=item $val = function($arg)
-
-=back
-
-=head1 PUBLIC METHODS
-
-=over 4
-
-=item $val = $obj->method($arg)
-
-=back
-
-=head1 PRIVATE METHODS
-
-Leading-underscore methods. Drop this section when there are none worth
-documenting.
-
-=over 4
-
-=item $val = $obj->_method($arg)
+=item $ret = function($arg)
 
 =back
 

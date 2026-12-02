@@ -19,6 +19,9 @@ commit or `Changes` entry is required.
   rules below permit; do not maintain several copies that can drift.
 - Prefer plain language, short sentences, and a structure the intended reader
   can scan quickly.
+- Lead with code. Where an example can show something, show it, and use
+  words only for what the code does not make clear. A code sample is often
+  shorter and harder to misread than the sentences it replaces.
 - No emojis.
 - Avoid the structures in `DISCOURAGED_WRITING_STRUCTURES.md`, such as a
   condition used as a sentence's subject, unless the reason it gives for
@@ -170,7 +173,16 @@ document from maintained code.
   one or two sentences. Do not retell the module for every method.
 - Put shared explanation in `DESCRIPTION` once and keep method and export
   entries short.
-- Include `ATTRIBUTES` for `Object::HashBase`-style classes.
+- Follow the template's layout. `ATTRIBUTES AND METHODS` holds attribute
+  accessors (one line each) and public methods. A role lists what a
+  consuming class must write under a `REQUIRED METHODS` subheading.
+- Document public methods and exports only. Private (leading-underscore)
+  methods get no POD entries.
+- Give a method an `Arguments` list only where its `=item` line and example
+  leave something unclear: optional or named arguments, defaults, accepted
+  shapes, or more than two arguments.
+- Number `NOTES` lists: `=item 1.` alone on its line, then the note as its
+  own paragraph, so notes can be named by number and do not render bold.
 - Keep implementation detail out unless a caller would be surprised, such as
   an important side effect.
 - POD must not reference any `.md` file or any AI/agent document, even when
