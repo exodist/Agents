@@ -180,3 +180,21 @@ A short hash or call that fits comfortably on one line, such as
 
 Search: example lines holding three or more `=>` pairs, and calls that give
 options and a block on the same line.
+
+## 11. A state described as an ability
+
+A passive store (a cache, a map, a scan result, a type) is given an ability
+verb such as give, answer, hold, or see, to say whether something is there.
+Say whether it is there instead.
+
+| Discouraged | Better |
+|---|---|
+| reading the database when the cache cannot give it | reading the database when the row is not in the cache |
+| still works if the row cache can answer it | still works if the row is in the row cache |
+| what the code declares that a scan cannot see | what the code declares that a scan does not find |
+
+A real actor that knows, decides, or detects something is fine: "The ORM
+cannot tell which rows changed" reads naturally.
+
+Search: `cannot give`, `can answer`, `cannot hold`, `cannot see`, `can
+provide`, and similar verbs after a noun for a store.
