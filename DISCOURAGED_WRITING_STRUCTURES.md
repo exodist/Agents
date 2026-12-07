@@ -198,3 +198,50 @@ cannot tell which rows changed" reads naturally.
 
 Search: `cannot give`, `can answer`, `cannot hold`, `cannot see`, `can
 provide`, and similar verbs after a noun for a store.
+
+## 12. Listing every operation where a general statement would do
+
+A sentence names each method or case one by one when the reader only needs
+the rule they share. The list makes the sentence long and hides the point.
+
+| Discouraged | Better |
+|---|---|
+| A non-blocking writer queues what the pipe cannot take yet. The next write_burst(), write_message(), or flush() sends more, and destroying the writer blocks until everything is sent. | A non-blocking writer uses a queue. Later writes and C<flush()> send what is queued. Destroying the writer blocks until the queue is sent. |
+
+State the rule, then give one sentence per consequence. Name individual
+methods only when they differ from each other.
+
+Search: sentences that list three or more method names joined by `or` or
+`and`, followed by a single shared verb.
+
+## 13. Several outcomes folded into one sentence
+
+One sentence carries alternatives that depend on a choice the reader makes,
+often as "to A as X and from B as Y". The reader has to untangle which
+outcome goes with which choice.
+
+| Discouraged | Better |
+|---|---|
+| The reader reports it once, to C<read_message()> as a croak and from C<get_line_burst_or_data()> as C<('error', \%info)>, and keeps reading. | What the reader sees depends on how it reads. If you use C<read_message()>, it croaks once, and you can catch that with C<eval>. If you use C<get_line_burst_or_data()>, it returns C<('error', \%info)>. |
+
+Say that the outcome depends on a choice, then give each choice its own
+`If` sentence or list item.
+
+Search: `, to C<` and `as a croak and`, and sentences with two or more
+`as` clauses after a list of methods.
+
+## 14. Stacked qualifiers instead of a verb
+
+A noun is followed by a row of comma-separated qualifiers with no verb, so
+the reader has to work out how each one applies.
+
+| Discouraged | Better |
+|---|---|
+| On a plain pipe a burst is its raw bytes, at most C<PIPE_BUF>, with no header. | When you use a plain pipe instead of mixed data mode, a burst is sent as raw bytes with no header, and it may not be longer than C<PIPE_BUF>. |
+| Returns the timeout, or undef when none is set (the default). Given a value, sets it first; undef turns it off. | Returns the timeout, or undef when none is set. When given a value, it sets the timeout. When given undef, it turns the timeout off. |
+
+Give each qualifier a verb, and lead with the condition when there is one
+(section 1).
+
+Search: `is its`, `, at most`, `, with no`, `Given a value,`, and a noun
+followed by two or more comma-separated phrases with no verb.
