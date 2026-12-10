@@ -276,3 +276,38 @@ such as the database or the ORM, is fine (section 1).
 
 Search: `gives`, `hands`, `asks for`, `picks`, `takes care of`, and `goes
 in` after a method name, an argument, an option, or a field.
+
+## 16. A relative clause without `that`
+
+A relative clause drops `that`, so the noun before it reads at first as a
+verb, or as the subject of the clause's verb. The reader has to go back when
+the real verb arrives.
+
+| Discouraged | Better |
+|---|---|
+| Fixes a writing rule settles are applied without asking. | Fixes that a writing rule settles are applied without asking. |
+| Calls the handler makes are logged. | Calls that the handler makes are logged. |
+
+Keep `that` when the noun could be read as a verb, or when the clause is
+more than a few words long. A short clause that cannot be misread is fine:
+"the rows you fetched".
+
+Search: a sentence that starts with a plural noun followed directly by `a`,
+`an`, `the`, or a name, such as `Fixes a `, `Calls the `, or `Checks the `.
+
+## 17. A possessive in place of a subject and verb
+
+A sentence hands an action to someone through a possessive, such as "is the
+auditor's to check", and often attaches its source with a loose `under` or
+`per`.
+The reader has to work out who does what, and what the tail belongs to.
+
+| Discouraged | Better |
+|---|---|
+| How the prose reads is the auditor's to check, under `skills/prose-audit/SKILL.md`. | The auditor in `skills/prose-audit/SKILL.md` checks how the prose reads. |
+| Closing the handle is the caller's to do. | The caller closes the handle. |
+
+Make whoever acts the subject, then give the verb and what it acts on.
+
+Search: `'s to `, `is theirs to`, `is ours to`, and a closing `, under` or
+`, per` that does not introduce a section name.
