@@ -1,5 +1,6 @@
 # Agent working state
 /worktrees/
+/PROSE_DECISIONS.md
 
 # Perl tooling output
 *.bak

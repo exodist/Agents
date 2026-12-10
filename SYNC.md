@@ -20,6 +20,17 @@ Present those actions to the user; do not apply them unasked.
 
 ---
 
+## 2026-12-10 — Prose auditor and its local log
+
+**Action: add `/PROSE_DECISIONS.md` to the project's `.gitignore`, under
+"Agent working state".**
+
+A persistent prose auditor now checks the prose in each commit, as
+`skills/prose-audit/SKILL.md` describes. The owner's rulings on its taste
+calls are logged in `PROSE_DECISIONS.md` at the project root, which is never
+committed. The `\.md$` exclusion in `dist.ini` already keeps the log out of a
+distribution.
+
 ## 2026-12-01 — Code-first POD template
 
 **Action: re-copy `templates/TEMPLATE.pod` to the project's `TEMPLATE.pod`,

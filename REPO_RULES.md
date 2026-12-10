@@ -129,6 +129,11 @@ If project work reveals that a universal rule is wrong, say so and stop.
 Changing the rule mid-task means the work you are reviewing was done under one
 rule and judged under another.
 
+One exception: prose rulings a project logs in `PROSE_DECISIONS.md` move into
+this repository in a commit of their own, as `skills/prose-audit/SKILL.md`
+describes. The owner made each ruling, so the commit records a decision rather
+than changing a rule mid-task.
+
 ---
 
 ## Changes that require project action are recorded in `SYNC.md`
