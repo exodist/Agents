@@ -13,6 +13,28 @@ for the next reader to judge whether the situation has changed.
 
 ---
 
+## 2026-12-10 — A prose auditor, with taste calls going to the owner
+
+**Ruling: a persistent prose auditor checks each commit's prose before the
+commit is made. Fixes that a rule settles are applied without asking. A taste
+flag must name where a reader stumbles, and it goes to the owner at the end of
+the task, grouped by pattern. The owner's rulings are logged in an ignored local
+`PROSE_DECISIONS.md` and moved to `PROSE_PREFERENCES.md` when the task ends.
+`PROSE_PREFERENCES.md` stays separate from
+`DISCOURAGED_WRITING_STRUCTURES.md`.**
+
+The owner kept rewriting the same kinds of prose by hand, and the agent that
+wrote the text was the only one checking it. Taste calls go to the owner
+because "reads naturally" is the owner's judgment, and the stumble rule keeps
+them from becoming noise. The log stays local until the task ends, so shared
+rules do not change mid-task. The two files stay separate because every agent
+writing prose reads `DISCOURAGED_WRITING_STRUCTURES.md`, while only the
+auditor needs the case-by-case entries. Entries that share a structure become
+a discouraged structure, which keeps `PROSE_PREFERENCES.md` short.
+
+Revisit if: taste flags still swamp the owner, or `PROSE_PREFERENCES.md` grows
+faster than its entries can be turned into discouraged structures.
+
 ## 2026-10-23 — IPX: Processes may report at a given trace
 
 **Ruling: a Process module may take an optional `trace` input, the `[caller]`
