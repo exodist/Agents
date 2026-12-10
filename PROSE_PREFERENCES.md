@@ -22,4 +22,30 @@ Each entry looks like this:
 
 ---
 
-No entries yet.
+## "need" after a "Let" clause
+
+- Before: Let comments refer to anything that ships or to a public issue, not to agent documents, and need owner approval for a new comment over five lines.
+- After: Let comments refer to anything that ships or to a public issue, not to agent documents, and require owner approval for a new comment over five lines.
+- Why: after "Let comments", "need" reads as if the comments need the approval. The owner was unsure this needed a flag at all.
+- Date: 2026-12-10
+
+## A reworded commit message where both versions work
+
+- Before: A walk of prose flags would otherwise ask about one pattern, or one comment copied into several places, several times over.
+- After: Either wording. The owner slightly preferred the original.
+- Why: neither version is wrong, so the flag was not worth the owner's time.
+- Date: 2026-12-10
+
+## A commit body that contradicts its subject
+
+- Before: REPO_RULES.md lets the finished log be committed here as its own commit, since each entry records a decision the owner already made.
+- After: REPO_RULES.md lets the log's entries move into this repository in a commit of their own, since each entry records a decision the owner already made.
+- Why: the subject said the log is ignored. Only its entries move, and "committed as its own commit" says the same thing twice.
+- Date: 2026-12-10
+
+## One word for two files
+
+- Before: "local log" for `PROSE_DECISIONS.md`, then "the log" for `PROSE_PREFERENCES.md` in the same entry.
+- After: name `PROSE_PREFERENCES.md` wherever it is meant.
+- Why: the reader cannot tell which file the reasoning, or the condition for revisiting, is about.
+- Date: 2026-12-10
