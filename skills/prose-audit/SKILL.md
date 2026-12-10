@@ -57,6 +57,12 @@ and the draft commit message. Wait for its reply before committing.
   task. Hold it the same way when you would keep a discouraged structure
   because it reads more naturally, or when you think the rule a flag cites
   does not apply.
+- **Grammar:** a dispute about standard English grammar never goes to the
+  user. When you disagree with a grammar flag, a third party breaks the tie.
+  If someone else wrote the text, you are that party. If you wrote it, spawn
+  a fresh agent, give it only the sentence and both positions, and follow its
+  answer. A broken tie gets no log entry, unless the user asks for a
+  deliberate departure from standard grammar.
 - **A long comment:** a new comment over the length limit in
   `DOCUMENTATION.md` under "Comments", or an existing one grown past it. Hold
   it for the user's approval.
@@ -93,7 +99,8 @@ things no longer true or raise settled points again, stop it and spawn a
 fresh one. Its brief adds every ruling made so far this session.
 
 **Report at completion:** how many rule-based fixes were applied, each
-discouraged structure kept and why, and the user's rulings on held flags.
+discouraged structure kept and why, each grammar tie and how it was broken,
+and the user's rulings on held flags.
 
 ### Harnesses without persistent sub-agents
 
