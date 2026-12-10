@@ -26,10 +26,14 @@ on itself — walk them this way. Except for the batched dispositions defined in
   single combined item — say so and count them accordingly
   (`Items 5+9+10 of 10`). Do **not** group items that merely resemble each
   other.
+- **Prose walks group by pattern.** When the items are prose flags, group
+  every flag of one pattern into one item, and the same text found in several
+  places into one item, even though they only resemble each other. The user
+  rules once for all of them.
 - **Review batch exceptions.** `CODE_REVIEW.md` collects unfixed minor
   findings and optional hardening into one disposition item, and recorded
-  pre-existing findings into one closing item. These are the only exceptions
-  to the grouping rule:
+  pre-existing findings into one closing item. Along with prose walks, these
+  are the only exceptions to the grouping rule:
   present each as a brief bullet list, and let the user skip the items,
   request details, decide which ones to fix, or say how to track them.
 - **Plain conversation, not a selector.** Never present the decision through a
