@@ -299,6 +299,8 @@ Skip this section unless the project's entry documents opt into
       `DOCUMENTATION.md` under "Human-facing material outside Markdown".
 - [ ] Every committed Markdown document points only to committed Markdown
       documents; anything landing together is included in the same commit.
+- [ ] When a prose auditor ran, every flag it raised was fixed, kept with a
+      reason in the report, or held for the user.
 
 ## 18. Dependencies and distribution
 

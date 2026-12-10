@@ -190,7 +190,9 @@ instructions, relevant tests, and the surrounding implementation. Look for:
   failures.
 - Behavior that does not satisfy the requested or documented outcome.
 - Missing or inadequate tests where they leave changed behavior unverified.
-- Missing, inaccurate, or misleading user-facing documentation.
+- Missing, inaccurate, or misleading user-facing documentation. Check what
+  the documentation says, not how it reads. Wording belongs to the prose
+  auditor in [`skills/prose-audit/SKILL.md`](skills/prose-audit/SKILL.md).
 - `Changes` entries that are multiline, nested, exceed 35 words or 200
   characters, include supporting detail or process history, or use a second
   sentence without essential compatibility or migration information.

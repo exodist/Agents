@@ -84,6 +84,10 @@ podchecker <every touched .pm>
 
 Resolve every error **and** every warning.
 
+When a prose auditor ran this session, confirm that every flag it raised was
+fixed, kept with a reason in the report, or held for the user. The auditor in
+`skills/prose-audit/SKILL.md` checks how the prose reads.
+
 Check touched material against `DOCUMENTATION.md`:
 
 - POD and other non-Markdown human-facing text reference no `.md` file or
