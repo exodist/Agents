@@ -1,6 +1,8 @@
 {{$NEXT}}
 
-    - Let comments refer to anything that ships or to a public issue, not to agent documents, and need owner approval for a new comment over five lines.
+    - Run a persistent prose auditor from the first prose change in a session, applying rule-based fixes and bringing taste calls to the user.
+
+    - Let comments refer to anything that ships or to a public issue, not to agent documents, and require owner approval for a new comment over five lines.
 
     - Say in the AI/LLM policy that low-effort work is rejected whatever produced it, AI involvement alone never is, and tickets are not the place to debate AI use.
 

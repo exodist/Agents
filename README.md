@@ -32,6 +32,7 @@ project for drift.
 | [`USING.md`](USING.md) | How a project wires itself to this repository. Point an agent here to set one up. |
 | [`AGENTS.md`](AGENTS.md) | Agent workflow and engineering judgment: scope, cost versus value, decisions, pre-review, testing, commits, changelog, and worktrees. |
 | [`DOCUMENTATION.md`](DOCUMENTATION.md) | Content rules for human and agent documents, commit messages, `Changes`, comments, and POD. |
+| [`PROSE_PREFERENCES.md`](PROSE_PREFERENCES.md) | Prose rewrites the owner has ruled on, read in full by the prose auditor. |
 | [`PERL_STYLE_GUIDE.md`](PERL_STYLE_GUIDE.md) | Perl style and layout: object orientation, errors, filehandles, conditionals, naming, terminology, perltidy, POD placement, and sizes. |
 | [`STYLE_GUIDE_AGENT_CHECKLIST.md`](STYLE_GUIDE_AGENT_CHECKLIST.md) | The self-audit form of the style guide. Walk it before handing work back. |
 | [`TESTING.md`](TESTING.md) | Test execution, the shared concurrency lock, memory traps, test layout and provenance. |
@@ -128,6 +129,7 @@ copy here first, then re-copy — the project copies are expected to match.
 | `perl-test-run` | Running a suite correctly; diagnosing hangs, leaks, and OOMs. |
 | `decision-discussion` | Walking pending decisions past the user, one item at a time. |
 | `complexity-audit` | Watching large work for unnecessary complexity and scope growth. |
+| `prose-audit` | Checking the prose in each commit against the shared writing rules. |
 | `dzil-audit` | Checking or changing a distribution's packaging and release setup. |
 | `perl-project-align` | Bootstrapping a new project, or auditing an existing one for drift. |
 

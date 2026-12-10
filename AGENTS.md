@@ -165,6 +165,7 @@ that kind of work**, the same way you would read a runbook:
 | `~/projects/Agents/skills/perl-test-run/SKILL.md` | Running a suite, or diagnosing a hang, leak, or OOM. |
 | `~/projects/Agents/skills/decision-discussion/SKILL.md` | Walking pending decisions past the user. |
 | `~/projects/Agents/skills/complexity-audit/SKILL.md` | Starting work the worktree rule covers. |
+| `~/projects/Agents/skills/prose-audit/SKILL.md` | The first change in a session that adds or rewrites prose. |
 | `~/projects/Agents/skills/dzil-audit/SKILL.md` | Touching `dist.ini`, packaging, or adding a dependency. |
 | `~/projects/Agents/skills/perl-project-align/SKILL.md` | Setting up a new project or auditing one for drift. |
 | `~/projects/Agents/CPAN_TESTERS.md` | Querying or analyzing CPAN Testers reports. |
@@ -431,6 +432,13 @@ Read `DOCUMENTATION.md` before writing or editing commit messages, `Changes`
 entries, comments, POD, human-facing text, or AI/agent documents. It defines
 the shared rules for brevity, duplication, audience, references, and useful
 roads-not-taken context.
+
+### Prose auditor
+
+From the first change in a session that adds or rewrites prose, a persistent
+prose auditor checks the prose in each commit before it is made. Changes that
+only fix typos, whitespace, or links do not start one. Read
+`skills/prose-audit/SKILL.md` before the first prose change.
 
 ---
 

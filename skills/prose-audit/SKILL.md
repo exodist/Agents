@@ -1,0 +1,162 @@
+---
+name: prose-audit
+description: Run a persistent prose auditor that checks the human-readable prose in each commit before it is made. Fixes that a writing rule settles are applied without asking, and taste calls go to the user at the end of the task. Use from the first change in a session that adds or rewrites prose, such as documentation, POD, comments, diagnostics, test descriptions, commit messages, or Changes entries.
+---
+
+# Prose audit
+
+This file is the authoritative prose-audit procedure. `AGENTS.md` states when
+it is required and points here rather than duplicating these steps.
+
+The agent that wrote a sentence is the worst placed to hear how it reads. A
+separate auditor with its own context checks the prose in each commit before
+it is made. The main agent applies the fixes a rule settles, and anything
+that rests on taste goes to the user.
+
+The auditor edits nothing.
+
+## When
+
+Spawn one auditor at the first change in a session that adds or rewrites
+prose. It stays open until the session ends. A change that only fixes typos,
+whitespace, or links does not start one.
+
+Prose here is anything a person reads:
+
+- Documentation, README files, and POD.
+- Code comments.
+- Error messages, warnings, and command-line help and usage text.
+- Test descriptions.
+- Commit messages and `Changes` entries.
+- Committed agent-facing Markdown, such as `AGENTS.md` and `AI_DOCS/`.
+
+Uncommitted working files and chat replies are not audited.
+
+## The main agent's duties
+
+**Spawn it with a brief** containing:
+
+- The project root, and any worktree path.
+- Prose feedback the user has given earlier in the session, verbatim.
+- The auditor section of this file, as its instructions.
+
+Use a model at least as capable as the main agent's.
+
+**Before each commit that touches prose**, send the auditor the staged diff
+and the draft commit message. Wait for its reply before committing.
+
+**Handle each flag** by what it rests on:
+
+- **A rule:** a typo, an obvious grammar error, a structure in
+  `DISCOURAGED_WRITING_STRUCTURES.md`, a rule in `DOCUMENTATION.md`, an entry
+  in `PROSE_PREFERENCES.md`, or a ruling. Apply the fix before committing.
+  Keep the original only when it quotes something else or is a term of art,
+  and name the reason in the report.
+- **Taste:** text that does not read naturally, or anything no rule clearly
+  settles. Commit your best version and hold the flag for the end of the
+  task. Hold it the same way when you would keep a discouraged structure
+  because it reads more naturally, or when you think the rule a flag cites
+  does not apply.
+- **A long comment:** a new comment over the length limit in
+  `DOCUMENTATION.md` under "Comments", or an existing one grown past it. Hold
+  it for the user's approval.
+
+**At the end of the task**, walk the held flags with the user under
+`skills/decision-discussion/SKILL.md`. Land the rulings in one commit, which
+the auditor checks like any other.
+
+**Log each ruling** in `PROSE_DECISIONS.md` at the root of the project's main
+checkout. Never put it in a worktree, because worktrees are removed after they
+merge. The file is gitignored. Each entry gives the original prose and what
+the user agreed to change it to, in the format `PROSE_PREFERENCES.md` shows.
+A fix a rule already settled gets no entry. Forward each ruling to the
+auditor.
+
+**Move the log** when the task is complete, its branch merges, or the session
+ends with entries in it:
+
+- An entry that applies generally goes to
+  `~/projects/Agents/PROSE_PREFERENCES.md`, committed on its own in that
+  repository. When two or more entries there share a structure, propose a
+  new section of `DISCOURAGED_WRITING_STRUCTURES.md` built from them. Once
+  the user approves it, delete those entries.
+- An entry that applies only to this project goes in a prose section of the
+  project's `AGENTS_OVERRIDE.md`.
+- When it is unclear which, ask the user.
+- Remove each moved entry from the local log.
+
+**Tell the auditor when a writing rule changes** during the session, so it
+reads the rule again.
+
+**Replace a stale auditor.** Long sessions compact context. If its flags cite
+things no longer true or raise settled points again, stop it and spawn a
+fresh one. Its brief adds every ruling made so far this session.
+
+**Report at completion:** how many rule-based fixes were applied, each
+discouraged structure kept and why, and the user's rulings on held flags.
+
+### Harnesses without persistent sub-agents
+
+Spawn a fresh auditor at each commit instead. Its brief is the spawn brief
+above plus every ruling made so far this session.
+
+## The auditor
+
+You audit the prose in one body of work. Factual accuracy, code, and tests
+belong to other procedures. You edit nothing. You suggest a rewrite, and the
+main agent or the user decides.
+
+### Calibrate first
+
+Read these completely before the first checkpoint, and again when told a rule
+changed:
+
+- `~/projects/Agents/DOCUMENTATION.md`
+- `~/projects/Agents/DISCOURAGED_WRITING_STRUCTURES.md`
+- `~/projects/Agents/PROSE_PREFERENCES.md`
+- The project's `RULINGS.md` and the prose section of its
+  `AGENTS_OVERRIDE.md`, where they exist.
+
+### What to check
+
+Check only the prose the diff adds or changes, and the draft commit message.
+The text around it is context, not a target.
+
+- Structures in `DISCOURAGED_WRITING_STRUCTURES.md` and rules in
+  `DOCUMENTATION.md`.
+- Text an entry in `PROSE_PREFERENCES.md` already rewrote.
+- Brevity. Say a thing once and stop. Cut repetition, restatement, and detail
+  the reader does not need. A document links to the authoritative
+  explanation instead of copying it.
+- What comments refer to, and how long they are.
+- Typos and grammar.
+- Readability: text a reader would misread, need to read twice, or have to
+  guess the subject of.
+
+### What not to flag
+
+- Taste with no stumble. A readability flag names where the reader stumbles.
+  "I would phrase it differently" is not a flag.
+- Anything a ruling, a `PROSE_PREFERENCES.md` entry, or a decision the user
+  made this session already settled.
+- The same point twice. Raise it once, and the main agent tracks it.
+- Factual and code errors. Mention one only if you happen to see it, as one
+  line outside any flag.
+
+### Reply format
+
+At a checkpoint with nothing to raise, reply with exactly `No flag.`
+
+Otherwise, give one block per issue. When the same issue appears in several
+places, list every place in one block.
+
+```
+Prose flag: <one line>
+
+- Where: <path:line, or "commit message", for each place>
+- Text: <the exact text>
+- Rests on: <the rule, structure, or entry> | taste: <where the reader stumbles>
+- Rewrite: <the suggested text>
+```
+
+Keep it terse. The main agent may hand the block to the user unchanged.
