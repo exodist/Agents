@@ -75,8 +75,19 @@ A noun used as a verb, or a verb missing its object, to save a word or two.
 
 Spell the action out.
 
+Headings clip the same way. A heading cut down to part of a sentence, with
+its subject or object dropped, leaves the reader guessing what it covers.
+Name the topic as a noun phrase instead.
+
+| Discouraged | Better |
+|---|---|
+| WHERE THE DATABASE CANNOT | DATABASES WITHOUT ASYNC SUPPORT |
+| WHICH ONE | WHICH MARKER TO USE |
+| SINGLE AND MULTI | SINGLE-ROW AND MULTI-ROW HANDLES |
+
 Search: `to query`, `to scan`, `until C<`, `after C<`, and similar verbs
-made from nouns.
+made from nouns. For headings, look for ones that end in a verb or a
+determiner, or that would not make sense read alone in a table of contents.
 
 ## 5. Telegraphic fragments
 
@@ -245,3 +256,23 @@ Give each qualifier a verb, and lead with the condition when there is one
 
 Search: `is its`, `, at most`, `, with no`, `Given a value,`, and a noun
 followed by two or more comma-separated phrases with no verb.
+
+## 15. Code described as a person
+
+A method, argument, option, or field is the subject of a verb a person would
+do, such as give, hand, ask for, pick, or take care of. The reader has to
+translate the story back into what the code returns or what they set.
+
+| Discouraged | Better |
+|---|---|
+| C<TO_JSON()> gives the fields a row holds. A typed field gives what C<TO_JSON()> on its type returns. | C<TO_JSON()> returns a hashref of all fields and their values. Values are the raw values from the database, except for typed fields whose type defines its own C<TO_JSON()>. |
+| unless C<row_class()>, C<data_only()>, or C<bare()> on the handle asks for another | unless C<row_class()>, C<data_only()>, or C<bare()> are set on the handle |
+| The ORM's lookup argument picks another. | You can use the lookup argument on the ORM to pick another. |
+
+Say what a method returns or does, with plain verbs such as returns,
+converts, croaks, or calls. Say what the reader sets or passes, with "you"
+when that reads naturally. A real actor that decides or acts at run time,
+such as the database or the ORM, is fine (section 1).
+
+Search: `gives`, `hands`, `asks for`, `picks`, `takes care of`, and `goes
+in` after a method name, an argument, an option, or a field.
