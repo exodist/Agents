@@ -88,8 +88,9 @@ Check touched material against `DOCUMENTATION.md`:
 
 - POD and other non-Markdown human-facing text reference no `.md` file or
   AI/agent document.
-- Comments reference only committed Markdown targets, with the required path,
-  section, and AI/agent label when applicable.
+- Comments reference only what ships in the distribution or a public issue
+  tracker, apart from the rare exception `DOCUMENTATION.md` allows under
+  "Comments".
 - Committed Markdown references no uncommitted Markdown working file.
 
 ## 3. Util / role / base-class reuse pass

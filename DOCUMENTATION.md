@@ -15,8 +15,8 @@ commit or `Changes` entry is required.
   says everything necessary once and stops.
 - Remove repetition, obvious restatements, narrative lead-in, and detail that
   does not help the reader use, review, or maintain the work.
-- Keep one authoritative explanation. Point to it only when the reference
-  rules below permit; do not maintain several copies that can drift.
+- Keep one authoritative explanation. Where the reference rules below permit,
+  link to it rather than copying its content. Copies drift apart.
 - Prefer plain language, short sentences, and a structure the intended reader
   can scan quickly.
 - Lead with code. Where an example can show something, show it, and use
@@ -132,11 +132,15 @@ with maintained code and must justify that cost.
   contract.
 - Write the reason, not the investigation. Record a rejected path only when
   the deviation is critical and likely to be mistakenly reversed.
-- Be as brief as the point allows. One line is usual; two or three are fine
-  when the reason genuinely needs them. A paragraph is a signal to cut the
-  comment or move the explanation to appropriate documentation.
+- Be as brief as the point allows. One line is usual, and two or three are
+  fine when the reason genuinely needs them.
+- A comment longer than five lines at 120 columns, not counting indentation,
+  is long. A long comment is a code smell. Existing ones may stay, but adding
+  one, or growing an existing comment past that length, needs the owner's
+  approval.
 - Each comment stands alone. Do not write "as above", "see below", or another
-  reference to a separate comment.
+  reference to a separate comment. Repeating a fact from elsewhere is fine
+  when it keeps the comment self-contained.
 - Do not use comments as a changelog: no "added for", "removed", issue
   history, or temporary merge notes.
 - Use the `Agent Note:` prefix when the context is primarily for a future
@@ -145,24 +149,31 @@ with maintained code and must justify that cost.
   to call it, or its inputs and outputs. Keep implementation reasoning in a
   justified comment.
 
-A comment may reference documentation only when the target is a Markdown
-document and all of these are true:
+A comment may refer only to what a reader has without a git checkout:
 
-- The reference is necessary to the comment's value.
-- The target is tracked and committed no later than the comment; landing both
-  in the same commit is acceptable.
-- The reference gives the full repository-relative path and exact section.
-- When the target is AI/agent-facing, the comment explicitly labels it as an
-  AI/agent document.
+- Files that ship in the distribution, such as other source files, POD, and
+  the README.
+- Public issue trackers, such as GitHub or Bitbucket issues. A link to an
+  open issue the code works around is not issue history.
 
-For example:
+```perl
+# Working around GitHub issue #33 until it is fixed.
+
+# Keep this in step with the demo example in README.md.
+```
+
+Do not refer to AI/agent documents, or to documents in other repositories
+such as this shared one. They do not ship, and a reader of the code neither
+knows they exist nor wants to hunt down the right section. Needing such a
+reference is a code smell. When the point really cannot be made without one,
+give the full repository-relative path and exact section, and label an
+AI/agent document as one:
 
 ```perl
 # AI/agent document: AI_DOCS/2026-08-08-cache-layout.md, "Rejected shared cache".
 ```
 
-Never reference an uncommitted Markdown document or a non-Markdown AI/agent
-document from maintained code.
+Never reference an uncommitted document from maintained code.
 
 ## POD
 
