@@ -47,8 +47,8 @@ method and makes the reader work out the call.
 
 | Discouraged | Better |
 |---|---|
-| Call its C<clear> to query again. | Call C<clear()> to run the query again. |
-| The ORM's C<clear_cache> clears that. | C<clear_cache()> on the ORM clears that. |
+| Call its `C<clear>` to query again. | Call `C<clear()>` to run the query again. |
+| The ORM's `C<clear_cache>` clears that. | `C<clear_cache()>` on the ORM clears that. |
 
 Name the method directly. Use the full call, such as `C<< $h->clear >>`,
 only when which object it is called on matters.
@@ -70,7 +70,7 @@ A noun used as a verb, or a verb missing its object, to save a word or two.
 | Discouraged | Better |
 |---|---|
 | to query again | to run the query again |
-| keeps the rows until C<clear> | keeps the rows until you call C<clear()> |
+| keeps the rows until `C<clear>` | keeps the rows until you call `C<clear()>` |
 | scan again after changing tables | run the scan again after changing tables |
 
 Spell the action out.
@@ -96,7 +96,7 @@ or `when`, as in a terse code comment.
 
 | Discouraged | Better |
 |---|---|
-| A Debug object when new got C<< debug => 1 >>, else undef. | This returns undef unless you passed C<< debug => 1 >> to C<new()>. When you did, it returns a L<...::Debug> object. |
+| A Debug object when new got `C<< debug => 1 >>`, else undef. | This returns undef unless you passed `C<< debug => 1 >>` to `C<new()>`. When you did, it returns a `L<...::Debug>` object. |
 | by primary key, undef when there is none | undef is returned when no row with the primary key exists |
 
 Write whole sentences with a subject and a verb.
@@ -217,7 +217,7 @@ the rule they share. The list makes the sentence long and hides the point.
 
 | Discouraged | Better |
 |---|---|
-| A non-blocking writer queues what the pipe cannot take yet. The next write_burst(), write_message(), or flush() sends more, and destroying the writer blocks until everything is sent. | A non-blocking writer uses a queue. Later writes and C<flush()> send what is queued. Destroying the writer blocks until the queue is sent. |
+| A non-blocking writer queues what the pipe cannot take yet. The next write_burst(), write_message(), or flush() sends more, and destroying the writer blocks until everything is sent. | A non-blocking writer uses a queue. Later writes and `C<flush()>` send what is queued. Destroying the writer blocks until the queue is sent. |
 
 State the rule, then give one sentence per consequence. Name individual
 methods only when they differ from each other.
@@ -233,7 +233,7 @@ outcome goes with which choice.
 
 | Discouraged | Better |
 |---|---|
-| The reader reports it once, to C<read_message()> as a croak and from C<get_line_burst_or_data()> as C<('error', \%info)>, and keeps reading. | What the reader sees depends on how it reads. If you use C<read_message()>, it croaks once, and you can catch that with C<eval>. If you use C<get_line_burst_or_data()>, it returns C<('error', \%info)>. |
+| The reader reports it once, to `C<read_message()>` as a croak and from `C<get_line_burst_or_data()>` as `C<('error', \%info)>`, and keeps reading. | What the reader sees depends on how it reads. If you use `C<read_message()>`, it croaks once, and you can catch that with `C<eval>`. If you use `C<get_line_burst_or_data()>`, it returns `C<('error', \%info)>`. |
 
 Say that the outcome depends on a choice, then give each choice its own
 `If` sentence or list item.
@@ -248,7 +248,7 @@ the reader has to work out how each one applies.
 
 | Discouraged | Better |
 |---|---|
-| On a plain pipe a burst is its raw bytes, at most C<PIPE_BUF>, with no header. | When you use a plain pipe instead of mixed data mode, a burst is sent as raw bytes with no header, and it may not be longer than C<PIPE_BUF>. |
+| On a plain pipe a burst is its raw bytes, at most `C<PIPE_BUF>`, with no header. | When you use a plain pipe instead of mixed data mode, a burst is sent as raw bytes with no header, and it may not be longer than `C<PIPE_BUF>`. |
 | Returns the timeout, or undef when none is set (the default). Given a value, sets it first; undef turns it off. | Returns the timeout, or undef when none is set. When given a value, it sets the timeout. When given undef, it turns the timeout off. |
 
 Give each qualifier a verb, and lead with the condition when there is one
@@ -265,8 +265,8 @@ translate the story back into what the code returns or what they set.
 
 | Discouraged | Better |
 |---|---|
-| C<TO_JSON()> gives the fields a row holds. A typed field gives what C<TO_JSON()> on its type returns. | C<TO_JSON()> returns a hashref of all fields and their values. Values are the raw values from the database, except for typed fields whose type defines its own C<TO_JSON()>. |
-| unless C<row_class()>, C<data_only()>, or C<bare()> on the handle asks for another | unless C<row_class()>, C<data_only()>, or C<bare()> are set on the handle |
+| `C<TO_JSON()>` gives the fields a row holds. A typed field gives what `C<TO_JSON()>` on its type returns. | `C<TO_JSON()>` returns a hashref of all fields and their values. Values are the raw values from the database, except for typed fields whose type defines its own `C<TO_JSON()>`. |
+| unless `C<row_class()>`, `C<data_only()>`, or `C<bare()>` on the handle asks for another | unless `C<row_class()>`, `C<data_only()>`, or `C<bare()>` are set on the handle |
 | The ORM's lookup argument picks another. | You can use the lookup argument on the ORM to pick another. |
 
 Say what a method returns or does, with plain verbs such as returns,
