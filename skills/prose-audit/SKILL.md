@@ -144,6 +144,10 @@ The text around it is context, not a target.
 
 - Taste with no stumble. A readability flag names where the reader stumbles.
   "I would phrase it differently" is not a flag.
+- A change that only swaps a punctuation mark, even with a word added or the
+  next word capitalized, such as "X, Y" to "X. Y" or "X, and Y". The churn is
+  not worth it unless the change clearly helps the reader, such as splitting
+  a run-on error message that a user reads.
 - Anything a ruling, a `PROSE_PREFERENCES.md` entry, or a decision the user
   made this session already settled.
 - The same point twice. Raise it once, and the main agent tracks it.

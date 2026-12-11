@@ -49,3 +49,17 @@ Each entry looks like this:
 - After: name `PROSE_PREFERENCES.md` wherever it is meant.
 - Why: the reader cannot tell which file the reasoning, or the condition for revisiting, is about.
 - Date: 2026-12-10
+
+## Where a directory goes in $PATH
+
+- Before: QuickDB finds its server programs when it loads, so the install's bin goes first before that.
+- After: QuickDB finds its server programs when it loads, so the install's bin must be earlier in the $PATH by then.
+- Why: "goes first before that" says the order twice and leaves "that" unclear. The owner asked for "must be earlier in the $PATH".
+- Date: 2026-12-10
+
+## Skipping runs that another sweep already handled
+
+- Before: Record runs this sweep kept under this name, and skip runs a sweep of the same name already did.
+- After: Record the runs this sweep handles under this name, and skip runs that have been handled by a sweep with the same name.
+- Why: "kept" reads as "did not delete", and a sweep handles a run rather than doing it. The owner gave the wording for the second half.
+- Date: 2026-12-10

@@ -72,6 +72,7 @@ A noun used as a verb, or a verb missing its object, to save a word or two.
 | to query again | to run the query again |
 | keeps the rows until `C<clear>` | keeps the rows until you call `C<clear()>` |
 | scan again after changing tables | run the scan again after changing tables |
+| A branch's details is the branch cut short, so only raw counts. | A branch's details column holds a shortened branch name, so a branch match looks only at raw. |
 
 Spell the action out.
 
@@ -268,14 +269,15 @@ translate the story back into what the code returns or what they set.
 | `C<TO_JSON()>` gives the fields a row holds. A typed field gives what `C<TO_JSON()>` on its type returns. | `C<TO_JSON()>` returns a hashref of all fields and their values. Values are the raw values from the database, except for typed fields whose type defines its own `C<TO_JSON()>`. |
 | unless `C<row_class()>`, `C<data_only()>`, or `C<bare()>` on the handle asks for another | unless `C<row_class()>`, `C<data_only()>`, or `C<bare()>` are set on the handle |
 | The ORM's lookup argument picks another. | You can use the lookup argument on the ORM to pick another. |
+| A condition that a machine or branch matches one of the texts as `$match` (not 'exact') says, ignoring case. | Returns a condition that matches a machine or branch against any of the texts in the `$match` mode (any mode but 'exact'), ignoring case. |
 
 Say what a method returns or does, with plain verbs such as returns,
 converts, croaks, or calls. Say what the reader sets or passes, with "you"
 when that reads naturally. A real actor that decides or acts at run time,
 such as the database or the ORM, is fine (section 1).
 
-Search: `gives`, `hands`, `asks for`, `picks`, `takes care of`, and `goes
-in` after a method name, an argument, an option, or a field.
+Search: `gives`, `hands`, `asks for`, `picks`, `takes care of`, `says`, and
+`goes in` after a method name, an argument, an option, or a field.
 
 ## 16. A relative clause without `that`
 

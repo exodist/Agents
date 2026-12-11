@@ -54,7 +54,8 @@ command descriptions and help, diagnostics, `Changes`, and commit messages.
 
 - It must not reference any `.md` file.
 - It must not reference any AI/agent document, regardless of that document's
-  filename or format.
+  filename or format. The one exception: a commit message may name an AI/agent
+  document that the commit adds, removes, or changes.
 - When information from an internal document matters to the reader, restate
   the necessary behavior briefly in human terms. When it does not matter,
   omit it.
@@ -91,7 +92,9 @@ project-local authoritative document or `AGENTS_OVERRIDE.md`.
   a common pattern needs to be preserved.
 - Be self-explanatory. Do not refer to plan or review documents, finding
   numbers, or other AI/agent-only context.
-- Do not reference a `.md` file or any AI/agent document.
+- Do not reference a `.md` file or any AI/agent document. The one exception:
+  a commit message may name an AI/agent document that the commit adds,
+  removes, or changes.
 - Write `#` followed by digits **only** to reference a GitHub issue or pull
   request on purpose — `Fixes #1086`, `related to #926`. GitHub renders it as
   a link to that issue, which is exactly what a deliberate reference wants.
@@ -135,9 +138,12 @@ with maintained code and must justify that cost.
 - Be as brief as the point allows. One line is usual, and two or three are
   fine when the reason genuinely needs them.
 - A comment longer than five lines at 120 columns, not counting indentation,
-  is long. A long comment is a code smell. Existing ones may stay, but adding
-  one, or growing an existing comment past that length, needs the owner's
-  approval.
+  is long. A long comment is a code smell. Adding one, or growing an existing
+  comment past that length, needs the owner's approval. A long comment written
+  before AI agents worked on the project may stay. A long comment that an
+  agent wrote must be shortened, however old it is. To find one, run
+  `git blame` and look for an AI `Co-Authored-By` trailer on the commit that
+  wrote the line.
 - Each comment stands alone. Do not write "as above", "see below", or another
   reference to a separate comment. Repeating a fact from elsewhere is fine
   when it keeps the comment self-contained.
