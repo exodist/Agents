@@ -313,3 +313,24 @@ Make whoever acts the subject, then give the verb and what it acts on.
 
 Search: `'s to `, `is theirs to`, `is ours to`, and a closing `, under` or
 `, per` that does not introduce a section name.
+
+## 18. A side effect presented as the behavior
+
+The text says what happens under one condition, in a way that reads as if
+the code checks for that condition and acts differently. In fact the code
+does the same thing on every database, and the condition only changes its
+result.
+The reader then looks for a check that is not there, or thinks the option
+is skipped on that database.
+
+| Discouraged | Better |
+|---|---|
+| On a database with RETURNING, the update already returned them, so `C<load>` makes no query. | On a database with RETURNING, `C<load>` is effectively a no-op, since no additional query is needed to fetch the fields. |
+
+Say what the option or method always does. Then name the case where that
+turns out to do nothing, with "effectively" or "in practice". Do not say it
+"does nothing on" or "makes no query on" a database, as if the database
+were tested.
+
+Search: `makes no query`, `does nothing on`, and `On a database with`
+followed by what the code does, without `effectively` or `in practice`.
