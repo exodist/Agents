@@ -350,6 +350,8 @@ packaging documents or `AGENTS_OVERRIDE.md` record the differences.
   `[GatherFile]` block gathers it back by name. Its content matches the
   canonical copy unless the project declares a replacement policy in
   `AGENTS_OVERRIDE.md`.
+- The `\.md$` exclusion also drops Markdown under `share/`, which does ship.
+  List each such file in the `[GatherFile]` block, so that it ships.
 
 ### Prereqs
 

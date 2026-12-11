@@ -66,3 +66,5 @@ root.
 
 `AI_AND_LLM_POLICY.md` is the one internal `.md` that ships: the blanket
 `\.md$` exclusion stays, and a `[GatherFile]` block gathers it back by name.
+Markdown under `share/` is not internal and ships too, so check that the block
+lists each such file.
