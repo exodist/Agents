@@ -81,8 +81,12 @@ MySQL:
 `mark_deleted` is a documented argument, so the name itself may appear. The
 owner agreed to these rewrites. The argument line becomes "Tells row objects
 you already fetched that their row was deleted, so $row->was_deleted returns
-true." The MySQL note becomes "On MySQL, Percona and MariaDB, mark_deleted
-adds a query."
+true." The MySQL note becomes "On MySQL and Percona, mark_deleted adds a
+query."
+
+The note as first agreed also named MariaDB. That was corrected for a fact
+on 2026-12-14: MariaDB supports `DELETE ... RETURNING`, so `mark_deleted`
+adds no query there.
 
 Implementer choices, not owner rulings: the list of internal words, the
 search hints, and the two other examples in section 27.

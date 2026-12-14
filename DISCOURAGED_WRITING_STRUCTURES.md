@@ -184,7 +184,7 @@ the reader already assumes fails it (section 29).
 
 | Discouraged | Better |
 |---|---|
-| On MySQL `C<mark_deleted>` first selects the keys `C<FOR UPDATE>`, then deletes the rows with those keys, so the rows it deletes are the rows it marks. | On MySQL, Percona and MariaDB, `C<mark_deleted>` adds a query. |
+| On MySQL `C<mark_deleted>` first selects the keys `C<FOR UPDATE>`, then deletes the rows with those keys, so the rows it deletes are the rows it marks. | On MySQL and Percona, `C<mark_deleted>` adds a query. |
 | With `C<debug>` on, `C<by>` names the call that made the write. | With debug enabled the error message will report the problematic call. |
 | With `C<'auto'>` a failed check is quiet, and the reason is kept for the ORM's warning. | If the check fails under `C<'auto'>`, the connection does not warn. |
 
