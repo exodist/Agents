@@ -51,7 +51,9 @@ and the draft commit message. Wait for its reply before committing.
   `DISCOURAGED_WRITING_STRUCTURES.md`, a rule in `DOCUMENTATION.md`, an entry
   in `PROSE_PREFERENCES.md`, or a ruling. Apply the fix before committing.
   Keep the original only when it quotes something else or is a term of art,
-  and name the reason in the report.
+  and name the reason in the report. An analogy to another option or method
+  (section 28) is always a rule flag. Fix every one, and never keep or hold
+  one.
 - **Taste:** text that does not read naturally, or anything no rule clearly
   settles. Commit your best version and hold the flag for the end of the
   task. Hold it the same way when you would keep a discouraged structure
@@ -158,10 +160,17 @@ The text around it is context, not a target.
   mechanism in user documentation.
 - Internals vocabulary. In user documentation, flag a word that only a
   reader who knows the internals would follow (section 27), unless the
-  section is about that topic. The rewrite says what the reader sees.
-- Results stated in place. Flag a sentence that explains by analogy to
-  another option or method, such as "as under `'load'`" (section 28). Flag
-  an abstract "what X finds" where the event can be named (section 31).
+  section is about that topic. The rewrite says what the reader sees. A
+  term the project defines as public, in its glossary or its API, is not
+  internals vocabulary. Do not flag it. Flag a missing link to its
+  definition only where a reader may not know the term.
+- Results stated in place. Flag every sentence that explains by analogy to
+  another option or method (section 28), in any prose, as a rule flag. The
+  forms include "as for X", "as with X", "as in X", "as under X", "as X
+  does", "keyed as for X", "Does what X does", and "like X" or "the same as
+  X" standing in for the behavior. A comparison to something every reader
+  knows from outside the project is fine. Flag an abstract "what X finds"
+  where the event can be named (section 31).
 - Exact states. Flag a vague word for a state, such as "half done" or
   "inconsistent" (section 30). The rewrite says which side has the change.
 - Given qualifiers. Flag a qualifier the reader already assumes (section
@@ -197,8 +206,7 @@ a rewrite. The structure is what the reader stumbles on.
   `PROSE_PREFERENCES.md`, follow its shape. The paragraphs under "Approved
   paragraphs" in `DISCOURAGED_WRITING_STRUCTURES.md` are models for an edge
   case.
-- Do not write "as under", "as with", or "as X does" in a rewrite. State
-  the result.
+- Do not write any form from section 28 in a rewrite. State the result.
 - For a dense paragraph, or any flag that rests on taste, give two or three
   alternatives that differ in structure. One can lead with what the thing is
   for, one can use a list, and one can be the shortest text that still tells

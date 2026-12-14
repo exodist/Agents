@@ -13,6 +13,51 @@ for the next reader to judge whether the situation has changed.
 
 ---
 
+## 2026-12-14 — Analogy by reference is not used anywhere
+
+**Ruling: no prose explains a thing by analogy to another option or method,
+in any form. This covers POD, manuals, comments, `Changes` entries, and
+commit messages, with no exception for brevity. Section 28 of
+`DISCOURAGED_WRITING_STRUCTURES.md` lists the forms, and the prose auditor
+treats every hit as a rule flag. A comparison to something every reader
+knows from outside the project is still fine.**
+
+The owner, during a DBIx::QuickORM documentation audit:
+
+> I really hate the "x as for y" phrasing and do not want it anywhere.
+
+Implementer choices, not owner rulings: the list of forms, the two new
+example rows, and keeping the exception for a comparison every reader
+already knows.
+
+Revisit if: the owner allows a form of it in some kind of prose.
+
+## 2026-12-14 — Terms a project defines as public are not internals vocabulary
+
+**Ruling: a term a project defines as public, in a glossary or terminology
+page or as part of its API, may be used freely in its documentation, with a
+link to the definition where a reader may not know it. Section 27 of
+`DISCOURAGED_WRITING_STRUCTURES.md` no longer counts such a term as
+internals vocabulary. Projects with terms like these should keep a glossary
+page.**
+
+The owner, during a DBIx::QuickORM documentation audit:
+
+> Lookup table and canon are public terms. We may need a glossary or
+> terminology manual pod doc as well defining these as well as the row
+> metadata module, dialect, etc. These terms can be used freely in docs, and
+> where necessary we point at their definition.
+
+This narrows the 2026-12-13 ruling on internals vocabulary, which named
+"lookup table" and "canonical" as internal words.
+
+Implementer choices, not owner rulings: the test for what makes a term
+public, linking on first use in a page, and dropping "lookup table" and
+"canonical" from the section's list of internal words.
+
+Revisit if: a project's glossary grows so large that linking to it no longer
+helps a new reader.
+
 ## 2026-12-13 — Four more discouraged structures from the dense-paragraph walk
 
 **Ruling: documentation states a result where it is needed instead of
@@ -87,6 +132,9 @@ query."
 The note as first agreed also named MariaDB. That was corrected for a fact
 on 2026-12-14: MariaDB supports `DELETE ... RETURNING`, so `mark_deleted`
 adds no query there.
+
+Narrowed on 2026-12-14: a term a project defines as public is not internals
+vocabulary. See that day's ruling.
 
 Implementer choices, not owner rulings: the list of internal words, the
 search hints, and the two other examples in section 27.

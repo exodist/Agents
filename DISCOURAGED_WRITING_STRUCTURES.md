@@ -178,9 +178,10 @@ Test each note and each sentence of mechanism with one question. Would the
 reader write different code, expect a different result, or pay a different
 cost because of it? If not, cut it. If so, state the result or the cost, not
 the steps the code takes to get there. State it in words the reader already
-knows (section 27). A note that only a reader who knows the internals can
-follow fails the test. Apply the same test to single words. A qualifier that
-the reader already assumes fails it (section 29).
+knows, or in terms the project defines as public (section 27). A note that
+only a reader who knows the internals can follow fails the test. Apply the
+same test to single words. A qualifier that the reader already assumes fails
+it (section 29).
 
 | Discouraged | Better |
 |---|---|
@@ -587,10 +588,10 @@ mechanism.
 ## 27. Internals vocabulary in user documentation
 
 User documentation leans on words that only mean something to a reader who
-knows how the library works inside, such as "lookup table", "row state",
-"canonical", "held rows", "marks", or the name of an internal flag. Most
-readers use the defaults. They learn those words only when they have to
-tune performance or solve an edge case. Until then the word hides the point.
+knows how the library works inside, such as "held rows", "marks", "the
+cache", or the name of an internal flag. Most readers use the defaults. They
+learn those words only when they have to tune performance or solve an edge
+case. Until then the word hides the point.
 
 | Discouraged | Better |
 |---|---|
@@ -607,16 +608,34 @@ that explains it must not depend on internals either. The internal words are
 fine in a section or page that is about that topic, such as a manual page on
 caching, once that page has explained them.
 
-Search: `lookup table`, `row state`, `canonical`, `canon`, `held`, `marks`,
-`marked`, `the cache`, `cached rows`, and the names of internal flags, in
-any section whose subject is something else.
+A term the project defines as public is not internals vocabulary either. A
+term is public when the project's glossary or terminology page defines it,
+or when it is part of the API, such as the name of a documented class or
+concept. DBIx::QuickORM, for example, defines "lookup table" and "canon" as
+public terms. Use a public term freely. Where a reader may not know it, link
+to its definition the first time a page uses it. A project with terms like
+these should keep a glossary page, so every page has one place to link.
+
+Search: `held`, `marks`, `marked`, `the cache`, `cached rows`, `row state`,
+and the names of internal flags, in any section whose subject is something
+else. Skip a term the project's glossary or API defines.
 
 ## 28. Explaining by analogy to another option or method
 
-The text says a thing behaves "as under" another option, "as with" another
+The text says a thing behaves "as for" another option, "as with" another
 setting, or "as" another method does, and never states the result. The
 reader has to find the other entry, learn it, and carry the answer back.
 Often the reader does not know the other entry either.
+
+This applies everywhere: POD, manuals, comments, `Changes` entries, and
+commit messages. Brevity is no excuse, and none of the reasons at the top of
+this file for keeping a structure applies here. The forms include:
+
+- "as for X", "as with X", "as in X", "as under X"
+- "as X does", "keyed as for X"
+- "Does what X does"
+- "like X", when it stands in for the behavior
+- "the same as X", when it stands in for the behavior
 
 | Discouraged | Better |
 |---|---|
@@ -624,15 +643,18 @@ Often the reader does not know the other entry either.
 | `C<delete()>` croaks as `C<update()>` does. | `C<delete()>` croaks if the row is not in the database or has no primary key. |
 | With the key set by `C<sql()>`, the insert behaves as in the item above. | With the key set by `C<sql()>`, the row is written and the returned row has no primary key. |
 | Whether writes read their row back in a batch, as for `C<new()>` on the ORM. | Lets the connection send several SQL statements in one request. |
+| Rows are keyed as for `C<find()>`. | Rows are keyed by their primary key. |
+| Does what `C<insert()>` does, then returns the row. | Writes the row to the database, then returns the row object. |
 
 State the result here, in full. Add a link when the other entry has more
 detail the reader may want, but the sentence must stand without it.
 
-A comparison to something every reader already knows is fine: "You get the
-row, the same as if you had fetched it."
+A comparison to something every reader knows from outside the project is
+fine: "You get the row, the same as if you had fetched it."
 
-Search: `as under`, `as with`, `as for`, `as in the`, `the same as`, `like
-C<`, and `as C<` followed later by `does`, `do`, or `takes`.
+Search: `as for`, `as with`, `as in`, `as under`, `keyed as`, `does what`,
+`the same as`, `like C<`, and `as C<` followed later by `does`, `do`, or
+`takes`.
 
 ## 29. A qualifier the reader already assumes
 
