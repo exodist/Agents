@@ -177,11 +177,13 @@ takes:
 Test each note and each sentence of mechanism with one question. Would the
 reader write different code, expect a different result, or pay a different
 cost because of it? If not, cut it. If so, state the result or the cost, not
-the steps the code takes to get there.
+the steps the code takes to get there. State it in words the reader already
+knows (section 27). A note that only a reader who knows the internals can
+follow fails the test.
 
 | Discouraged | Better |
 |---|---|
-| On MySQL `C<mark_deleted>` first selects the keys `C<FOR UPDATE>`, then deletes the rows with those keys, so the rows it deletes are the rows it marks. | On MySQL `C<mark_deleted>` is slower, because an extra query reads the keys before the rows are deleted. |
+| On MySQL `C<mark_deleted>` first selects the keys `C<FOR UPDATE>`, then deletes the rows with those keys, so the rows it deletes are the rows it marks. | On MySQL, Percona and MariaDB, `C<mark_deleted>` adds a query. |
 | With `C<debug>` on, `C<by>` names the call that made the write. | With debug enabled the error message will report the problematic call. |
 | With `C<'auto'>` a failed check is quiet, and the reason is kept for the ORM's warning. | If the check fails under `C<'auto'>`, the connection does not warn. |
 
@@ -554,21 +556,22 @@ kept for the ORM's warning.
 Better:
 
 ```
-Optional. Lets the connection send several SQL statements in one request.
-Only MySQL, Percona and MariaDB use it.
+Optional. C<'auto'> is the default when not provided.
 
-=over 4
+Lets the connection send several SQL statements in one request. When the
+dialect does not support C<RETURNING>, this is used to read back the row
+in the same request as the write, saving round trips. It is also used to
+send C<SET TRANSACTION> and C<BEGIN> together when a root transaction
+starts. Only MySQL, Percona and MariaDB use it.
 
-=item * C<1> - Turn multi-statements on. Croak if that fails.
-
-=item * C<0> - Never turn them on.
-
-=item * C<'auto'> - Turn them on if the server allows it. This is the default when not provided.
-
-=back
-
-See C<multi_statements> under L<DBIx::QuickORM/CONSTRUCTION> for what they are used for.
+With C<1>, C<new()> croaks if multi-statements cannot be turned on. With
+C<0> they are never turned on. With C<'auto'> they are turned on if the
+server allows it, and the connection works without them if not.
 ```
+
+The owner called this version a good example of a well written
+documentation section. It says what the setting is for, then when it is
+used, then what each value does, with one fact per sentence.
 
 Rebuild the paragraph instead of editing it. Start with what the thing is
 for (section 21). Give one fact per sentence. Use a list when the reader
@@ -579,3 +582,30 @@ Search: by reading each paragraph whole, once, at normal speed. Flag it if
 you had to go back. Also flag any sentence over about 30 words, and any
 paragraph of user documentation with more than about five sentences of
 mechanism.
+
+## 27. Internals vocabulary in user documentation
+
+User documentation leans on words that only mean something to a reader who
+knows how the library works inside, such as "lookup table", "row state",
+"canonical", "held rows", "marks", or the name of an internal flag. Most
+readers use the defaults. They learn those words only when they have to
+tune performance or solve an edge case. Until then the word hides the point.
+
+| Discouraged | Better |
+|---|---|
+| `mark_deleted => $bool` - Optional: Mark the held rows it deletes. | `mark_deleted => $bool` - Optional: Tells row objects you already fetched that their row was deleted, so `C<< $row->was_deleted >>` returns true. |
+| The row leaves the cache and is marked `C<key_lost>`. | The row loses its key. Its primary key fields read as undef. |
+| Drops the table's cached rows. | Row objects you already fetched from the table are no longer current. |
+
+Say what the reader sees: which objects are affected, what a method then
+returns, what will croak. Name the thing by how the reader got it, such as
+"row objects you already fetched".
+
+An argument or method name the reader types is not jargon, but the sentence
+that explains it must not depend on internals either. The internal words are
+fine in a section or page that is about that topic, such as a manual page on
+caching, once that page has explained them.
+
+Search: `lookup table`, `row state`, `canonical`, `canon`, `held`, `marks`,
+`marked`, `the cache`, `cached rows`, and the names of internal flags, in
+any section whose subject is something else.

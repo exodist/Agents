@@ -1,5 +1,7 @@
 {{$NEXT}}
 
+    - Discourage internals vocabulary in user documentation, and use the owner's chosen paragraph as the good example for a dense paragraph.
+
     - Add eight discouraged writing structures from owner review feedback, and have the prose auditor rebuild sentences and offer alternative rewrites.
 
     - Run a persistent prose auditor from the first prose change in a session, applying rule-based fixes and bringing taste calls to the user.

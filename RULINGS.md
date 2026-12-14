@@ -13,6 +13,57 @@ for the next reader to judge whether the situation has changed.
 
 ---
 
+## 2026-12-13 — User documentation does not lean on internals vocabulary
+
+**Ruling: user documentation says what the reader sees, in words the reader
+already knows. Words for the library's internals, such as lookup table, row
+state, canonical, held rows, or an internal flag, stay out unless the section
+is about that topic. This is section 27 of
+`DISCOURAGED_WRITING_STRUCTURES.md`, and it is part of the reader test in
+section 9.**
+
+The owner, on a note that described how a delete with `mark_deleted` runs on
+MySQL:
+
+> Would a reader be expected to know what "mark_deleted" means? Many will not
+> be versed in lookup tables or the identity lookup table, or row_state. They
+> will use the defaults and will only care about these details if they hit a
+> place where optimization becomes necessary or they hit and edge case and
+> need to know these things to solve the edge case. Putting "mark_deleted"
+> here confuses the issue for people who do not have that level of
+> understanding.
+
+`mark_deleted` is a documented argument, so the name itself may appear. The
+owner agreed to these rewrites. The argument line becomes "Tells row objects
+you already fetched that their row was deleted, so $row->was_deleted returns
+true." The MySQL note becomes "On MySQL, Percona and MariaDB, mark_deleted
+adds a query."
+
+Implementer choices, not owner rulings: the list of internal words, the
+search hints, and the two other examples in section 27.
+
+Revisit if: a project's readers are mostly its own maintainers, where the
+internal words are the shared vocabulary.
+
+## 2026-12-13 — Sections 19 to 26 stay, with the owner's example in section 26
+
+**Ruling: the eight discouraged structures added as sections 19 to 26 stay as
+written. The "Better" example in section 26 is the paragraph the owner
+praised.**
+
+The owner was shown four rewrites of a dense paragraph about a
+`multi_statements` setting. The owner took the list form for one page and
+the reader-led form for another, and said of the first alternative, labelled
+A:
+
+> Agree with recommendation, howeverI also really like how A is written and
+> it would make a good example of a well written documentation section. It
+> might make sense in the dialect docs or somewhere else that needs that
+> detail?
+
+So that text is the "Better" example in section 26. It replaces an example
+the agent wrote.
+
 ## 2026-12-13 — The prose auditor rebuilds sentences and offers alternatives
 
 **Ruling: the prose auditor must do better than it did on the DBIx-QuickORM
@@ -86,8 +137,7 @@ asked for patterns. The agent chose how to generalize them: the names,
 grouping, and search hints of sections 19 to 26 of
 `DISCOURAGED_WRITING_STRUCTURES.md`, the added examples in sections 1, 5, 9,
 15, and 16, every "Better" example the owner did not write, and the new
-auditor steps in `skills/prose-audit/SKILL.md`. The "Better" text in section
-26 is the agent's. Replace it with the alternative the owner picks.
+auditor steps in `skills/prose-audit/SKILL.md`.
 
 Revisit if: the owner still has to rewrite prose the auditor passed, or the
 alternatives in decision walks become noise.

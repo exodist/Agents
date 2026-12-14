@@ -156,6 +156,9 @@ The text around it is context, not a target.
 - Detail the reader cannot use. Apply the test in section 9 of
   `DISCOURAGED_WRITING_STRUCTURES.md` to each NOTE and each sentence of
   mechanism in user documentation.
+- Internals vocabulary. In user documentation, flag a word that only a
+  reader who knows the internals would follow (section 27), unless the
+  section is about that topic. The rewrite says what the reader sees.
 - Terms and options that are never explained. Flag an entry that only points
   at another entry, such as "Sets the `retain_cache` argument", when the
   target does not say what the thing does either.
