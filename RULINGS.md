@@ -13,6 +13,85 @@ for the next reader to judge whether the situation has changed.
 
 ---
 
+## 2026-12-13 — The prose auditor rebuilds sentences and offers alternatives
+
+**Ruling: the prose auditor must do better than it did on the DBIx-QuickORM
+`update-defaults` review. Feedback the owner gives on prose is used to adjust
+the auditor's skill, the guidance, and the examples in this repository. In a
+decision walk, the agent suggests alternatives until one is right, and the
+accepted text trains the auditor. A pattern the owner comments on once is
+fixed everywhere it appears. Each wording below that the owner asked to have
+recorded is a discouraged structure.**
+
+The owner reviewed documentation that had already passed the auditor and
+left these comments. Each quote is the owner's, as written.
+
+On a dense paragraph:
+
+> This paragraph is terrible to read. The documentation Auditor needs to do a
+> better job. When walking decisions suggest alternatives until we get
+> something rigth and we can use it to train the doc auditor
+
+On the review as a whole:
+
+> Most of it is prose. Some of it applies to additional sections I did not
+> comment on as it would be a duplicate. Read the feedback, use it to adjust
+> the prose auditor ... use it to consume the feedback and adjust the skills,
+> guidance, and examples in the Agents repo.
+
+On single sentences, one comment per quote:
+
+> "Some values a trigger sets" would be better as "Values set by some
+> triggers" or "Some values set by a trigger". Add discouraged writing
+> pattern for this.
+
+> "A write without returning reads its row back"... pretty sure this is a
+> discourages pattern, if not it should be, a better way: "When the dialect
+> does not support returning, this is used to read back the row in the same
+> request as the write, saving round trips"
+
+> Better: "Auto is the default when not provided" this should be another
+> discouraged pattern.
+
+> "delete of it croak" better as"delete will croak" - add discouraged pattern
+> "of it ACTIONs" reads weird.
+
+> "tables that set none" Better as "Tables that do not set it"
+
+On a `find_or_insert()` summary that read "Returns the row whose `by` fields
+hold these values, inserting it when there is none.":
+
+> better as "Create the row if it does not exist, otherwise fetch it."
+
+On "With `debug` on, `by` names the call that made the write.", in two files:
+
+> The second sentance in this line reads weird, but we also do not need to
+> mention how the tracing works. If we must we can say "With debug enabled
+> the error message will report the problematic call"
+
+> By names the call, still awkward to read
+
+On a note about how a MySQL delete runs:
+
+> This might be too many implementation details for a note, justgive them
+> what they need, notthe mark_deleted implementation detail.
+
+On the page title "How a write fills in the row it returns":
+
+> "How a row gets updated data after a write" would be better, add
+> discouraged pattern
+
+Implementer choices, not owner rulings. The owner gave the wordings above and
+asked for patterns. The agent chose how to generalize them: the names,
+grouping, and search hints of sections 19 to 26 of
+`DISCOURAGED_WRITING_STRUCTURES.md`, the added examples in sections 1, 5, 9,
+15, and 16, every "Better" example the owner did not write, and the new
+auditor steps in `skills/prose-audit/SKILL.md`. The "Better" text in section
+26 is the agent's. Replace it with the alternative the owner picks.
+
+Revisit if: the owner still has to rewrite prose the auditor passed, or the
+alternatives in decision walks become noise.
+
 ## 2026-12-10 — A prose auditor, with taste calls going to the owner
 
 **Ruling: a persistent prose auditor checks each commit's prose before the

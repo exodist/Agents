@@ -14,7 +14,14 @@ These are discouraged, not banned. Keep one only when there is a reason:
 Most of the time none of those holds. When you keep one, name the reason in
 your report to the owner. Put no marker in the text itself.
 
-Each section shows the structure, a fix, and a way to search for it.
+Each section shows the structure, a fix, and a way to search for it. The
+searches find the common forms only. A structure also turns up in the middle
+of a sentence and behind other words, so read each sentence against the
+sections as well.
+
+A fix changes the structure of the sentence. Swapping a word and keeping the
+same subject and verb order leaves the problem in place. After a rewrite,
+check the new sentence against every section again.
 
 ---
 
@@ -31,14 +38,21 @@ reader has to unpack the condition before learning what happens.
 | A call without arguments returns the kept one. | With no arguments it returns the kept one. |
 | An error in a forked child is thrown on reading. | If the forked child fails, reading the results throws the error. |
 | The first type that claims a field wins. | When several types claim a field, the first one is used. |
+| On MySQL, a write without `C<RETURNING>` reads its row back in the same round trip. | When the dialect does not support `C<RETURNING>`, this is used to read back the row in the same request as the write, saving round trips. |
+| With `C<'auto'>` a failed check is quiet. | If the check fails under `C<'auto'>`, there is no warning. |
 
 Lead with the condition (`If`, `When`, `With`, `Unless`) or name the real
 actor. Leave a sentence alone when its subject really is what acts: "The
 block commits when it returns."
 
+The condition often hides in a qualifier on the subject, such as `without`,
+`with`, `that`, `failed`, or `later`. The subject can also sit behind an
+opening phrase such as "On MySQL,". Both forms get the same fix.
+
 Search: sentences that start `A `, `An `, `Each `, `Every `, or `No ` and
 end in an outcome verb such as `croaks`, `dies`, `returns`, `matches`,
-`wins`, `fails`, or `is thrown`.
+`wins`, `fails`, or `is thrown`. Then look for the same shape after an
+opening phrase, and for subjects that hold `without`, `with`, or `that`.
 
 ## 2. Possessive method references
 
@@ -99,11 +113,13 @@ or `when`, as in a terse code comment.
 |---|---|
 | A Debug object when new got `C<< debug => 1 >>`, else undef. | This returns undef unless you passed `C<< debug => 1 >>` to `C<new()>`. When you did, it returns a `L<...::Debug>` object. |
 | by primary key, undef when there is none | undef is returned when no row with the primary key exists |
+| Optional. Whether cached rows are kept. | Optional. When true, cached rows are kept until you call `C<clear_cache()>`. |
 
-Write whole sentences with a subject and a verb.
+Write whole sentences with a subject and a verb. A description that opens
+with `Whether` is a fragment too. Say what a true value does.
 
-Search: `, else `, `else undef`, and lines that begin with a noun phrase and
-contain no verb.
+Search: `, else `, `else undef`, descriptions that start with `Whether`, and
+lines that begin with a noun phrase and contain no verb.
 
 ## 6. Colon-packing
 
@@ -128,7 +144,8 @@ usually in a list item read on its own.
 |---|---|
 | One lasts until dropped. | A temporary view lasts until dropped. |
 
-Name the subject, especially at the start of a list item or NOTE.
+Name the subject, especially at the start of a list item or NOTE. Section 23
+covers `none`, `one`, and `another` later in a sentence.
 
 Search: list items and paragraphs that start with `One `, `It `, `This `, or
 `That `.
@@ -157,7 +174,21 @@ takes:
 - A long inline list where a link to the page that already lists it would do.
 - More notes than the reader needs. Keep the ones that change what they do.
 
-Search: by reading. Compare each NOTE with the section text above it.
+Test each note and each sentence of mechanism with one question. Would the
+reader write different code, expect a different result, or pay a different
+cost because of it? If not, cut it. If so, state the result or the cost, not
+the steps the code takes to get there.
+
+| Discouraged | Better |
+|---|---|
+| On MySQL `C<mark_deleted>` first selects the keys `C<FOR UPDATE>`, then deletes the rows with those keys, so the rows it deletes are the rows it marks. | On MySQL `C<mark_deleted>` is slower, because an extra query reads the keys before the rows are deleted. |
+| With `C<debug>` on, `C<by>` names the call that made the write. | With debug enabled the error message will report the problematic call. |
+| With `C<'auto'>` a failed check is quiet, and the reason is kept for the ORM's warning. | If the check fails under `C<'auto'>`, the connection does not warn. |
+
+Search: by reading. Compare each NOTE with the section text above it. In
+user documentation, also look for `first` followed by `then` around SQL
+statements, for private names, and for `is kept for`, `is recorded so`, and
+`internally`.
 
 ## 10. Grouped entries in examples
 
@@ -276,8 +307,10 @@ converts, croaks, or calls. Say what the reader sets or passes, with "you"
 when that reads naturally. A real actor that decides or acts at run time,
 such as the database or the ORM, is fine (section 1).
 
-Search: `gives`, `hands`, `asks for`, `picks`, `takes care of`, `says`, and
-`goes in` after a method name, an argument, an option, or a field.
+Search: `gives`, `hands`, `asks for`, `picks`, `takes care of`, `says`,
+`names`, `learns`, `wins`, `answers`, and `goes in` after a method name, an
+argument, an option, or a field. Section 20 covers an operation, such as a
+write, used the same way.
 
 ## 16. A relative clause without `that`
 
@@ -292,7 +325,8 @@ the real verb arrives.
 
 Keep `that` when the noun could be read as a verb, or when the clause is
 more than a few words long. A short clause that cannot be misread is fine:
-"the rows you fetched".
+"the rows you fetched". When the clause ends on its verb, adding `that` is
+not enough. Section 19 has the fix.
 
 Search: a sentence that starts with a plural noun followed directly by `a`,
 `an`, `the`, or a name, such as `Fixes a `, `Calls the `, or `Checks the `.
@@ -334,3 +368,214 @@ were tested.
 
 Search: `makes no query`, `does nothing on`, and `On a database with`
 followed by what the code does, without `effectively` or `in practice`.
+
+## 19. A relative clause that ends on its verb
+
+A noun is followed by a second noun and a verb, and the phrase stops on that
+verb, as in "values a trigger sets". The reader holds two nouns before
+learning how they relate. A word such as `some` or `any` in front makes it
+worse, because the reader cannot tell which noun it counts.
+
+| Discouraged | Better |
+|---|---|
+| for some values a trigger sets | for values set by some triggers |
+| the fields the row held | the fields already in the row |
+| the keys the database generated | the keys generated by the database |
+| what the transaction read, wrote, and deleted | the rows read, written, or deleted in the transaction |
+
+Put the verb next to the noun it describes, as a participle followed by
+`by`, `in`, or `from`. Or replace the clause with a plain phrase for the
+state. A short clause with "you" as its subject is fine: "the rows you
+fetched".
+
+Search: `a`, `an`, `the`, `its`, or a name, then a noun, then a verb that
+ends the phrase, such as `sets.`, `holds,`, `held.`, `stored.`, `returns,`,
+`wrote.`, or `gives.`. Also search for `what the` and `what a`.
+
+## 20. An operation as the actor
+
+An operation, such as a write, a read, an insert, or a call, is the subject
+of a verb for work that the library does around it. An operation does not
+read, fill, pick, or learn anything. The reader also cares about their row or
+their result, not about the operation.
+
+| Discouraged | Better |
+|---|---|
+| A write without `C<RETURNING>` reads its row back in the same round trip. | When the dialect does not support `C<RETURNING>`, this is used to read back the row in the same request as the write, saving round trips. |
+| How a write fills in the row it returns | How a row gets updated data after a write |
+| The write uses the first entry in the list that applies. | After a write, the ORM uses the first entry in the list that applies. |
+| A write reads nothing back under `C<'as_given'>`. | With `C<'as_given'>`, the row is not read back after a write. |
+
+Make the row, the result, the ORM, or the reader the subject. Move the
+operation into a phrase such as "after a write" or "when you insert a row".
+An operation as the subject is fine for what really happens to it: "The
+insert fails" and "The write commits" read naturally.
+
+Search: `a write`, `the write`, `an insert`, `an update`, `a read`, or
+`a find()` followed by `reads`, `fills`, `picks`, `uses`, `takes`, `learns`,
+`sends`, `hits`, or `knows`.
+
+## 21. Mechanism before purpose
+
+The text for an option, a method, a section, or a page opens with how the
+code works. The reader came to learn what the thing is for and when it
+applies, and has to work that out from the steps.
+
+| Discouraged | Better |
+|---|---|
+| Returns the row whose `C<by>` fields hold these values, inserting it when there is none. | Create the row if it does not exist, otherwise fetch it. |
+| On MySQL, Percona and MariaDB, a write without `C<RETURNING>` reads its row back in the same round trip. The write and a `C<SELECT ... FOR UPDATE>` by its key go to the server as one multi-statement batch. | When the dialect does not support `C<RETURNING>`, this is used to read back the row in the same request as the write, saving round trips. |
+| ReadBack - How a write fills in the row it returns | ReadBack - How a row gets updated data after a write |
+| Optional. Passed to the lookup table as `C<retain>`. | Optional. When true, cached rows are kept until you call `C<clear_cache()>`. |
+
+Open with what the thing is for, in the reader's terms. Then say when it
+applies, and what the reader can choose. Mechanism comes last, and only the
+part that passes the test in section 9. A manual page can hold the rest.
+
+A title or heading follows the same rule. It names what the reader gets or
+wants to do, not the step the code takes.
+
+A related form puts half of the behavior in a trailing clause that starts
+with an `-ing` word, such as ", inserting it when there is none". Give each
+outcome its own clause with its own verb.
+
+Search: read the first sentence under each `=head`, each `=item`, and each
+`NAME` line. Flag it when it names SQL statements, internal steps, or where
+a value is passed on, before it says what the thing is for. Also search for
+`, inserting`, `, returning`, `, leaving`, and `, falling back`.
+
+## 22. A default stated indirectly
+
+The default is described as a behavior, or as what happens when something is
+missing, without the word "default". The reader has to turn the sentence
+around to find the default.
+
+| Discouraged | Better |
+|---|---|
+| If you do not give it, the ORM works as with `C<'auto'>`. | `C<'auto'>` is the default when not provided. |
+| It is `C<'auto'>` when none was given. | The default is `C<'auto'>`. |
+| Returns the time zone, `C<UTC>` unless another was given. | Returns the time zone. The default is `C<UTC>`. |
+
+Name the value, then say it is the default: "X is the default when not
+provided", "The default is X", or "X by default".
+
+Search: `when none was given`, `if none was given`, `unless another`, `If
+you do not give`, `If you do not pass`, `works as with`, and `as if you
+passed`.
+
+## 23. `none`, `one`, or `another` in place of the noun
+
+A sentence ends a clause on `none`, `one`, or `another`, and the reader has
+to look back for the noun it stands for. `none` also hides a negative that
+reads better on the verb.
+
+| Discouraged | Better |
+|---|---|
+| the list used for tables that set none | the list used for tables that do not set it |
+| inserting it when there is none | create the row if it does not exist |
+| They run in a transaction of their own when none is open. | They run in their own transaction unless a transaction is already open. |
+| A table you do not name takes `C<-default>`, or the default list without one. | A table that you do not name uses `C<-default>`. If `C<-default>` is not set, the table uses the default list. |
+
+Put the negative on the verb, and name the thing again or use `it`. Section
+7 covers the same words at the start of a sentence.
+
+Search: `set none`, `is none`, `has none`, `none was`, `when none`, `if
+none`, `without one`, `unless another`, `asks for another`, and `or has
+none`.
+
+## 24. An action noun with `of it` as the subject
+
+An action is named as a noun, tied to its target with `of it` or `of them`,
+and then made the subject of a verb, as in "any later delete of it croaks".
+The reader meets a noun, a pronoun, and a verb in a row and has to rebuild
+who does what.
+
+| Discouraged | Better |
+|---|---|
+| Any later fetch, update, or delete of it croaks. | After that, fetch, update, and delete will croak for that row. |
+| Any later use of it croaks. | Any later attempt to use the row will croak. |
+| A `C<find()>` of a held row sends no query. | `C<find()>` sends no query when the row is already held. |
+
+Name the method or the action as a verb, name the target, and say what will
+happen. "Will croak" reads better than "croaks" after a time phrase such as
+"after that" or "any later".
+
+Search: ` of it `, ` of them `, ` of the row `, and ` of a held ` followed
+by a verb such as `croaks`, `sends`, `fails`, or `reads`.
+
+## 25. A code word read as an English word
+
+A short identifier that is also an English word, such as `by`, `in`, `on`,
+`as`, `one`, `only`, or `load`, stands alone as the subject or object of a
+sentence. Code markup is not heard when the sentence is read, so "`C<by>`
+names the call" reads as "by names the call".
+
+| Discouraged | Better |
+|---|---|
+| With `C<debug>` on, `C<by>` names the call that made the write. | With debug enabled the error message will report the problematic call. |
+| When the call that marked it is known, `C<by>` names it. | The `C<by>` key holds the name of the method that marked the row, when that is known. |
+| `C<'load'>` is left out. | The `C<'load'>` entry is left out. |
+
+Give the word a noun to lean on: the `C<by>` key, the `C<'load'>` entry, the
+`C<only()>` method. Or say what the reader gets and leave the identifier
+out. Prefer "reports", "holds the name of", or "tells you" over "names".
+
+Search: `C<by>`, `C<as>`, `C<in>`, `C<on>`, `C<one>`, `C<only>`, and other
+short English-word identifiers directly before or after a verb, and ` names
+` after any code markup.
+
+## 26. A dense paragraph
+
+Every sentence in the paragraph may pass on its own, yet the paragraph still
+has to be read two or three times. This is a fault of the whole paragraph,
+so no word swap fixes it.
+
+Signs of one:
+
+- A sentence carries three or more facts or conditions.
+- A term appears as if the reader knows it, such as "the check" or "the
+  batch", and nothing in the paragraph introduces it.
+- The description opens with `Whether` or `How` and never becomes a
+  sentence.
+- A cross-reference carries the meaning, as in "as for `C<new()>` on the
+  ORM", so the paragraph cannot be understood alone.
+- Two or more structures from this file appear in it.
+- The reader must keep one sentence in mind to parse the next.
+
+Discouraged:
+
+```
+Optional, C<'auto'> by default. Whether writes without C<RETURNING> read
+their row back in a multi-statement batch, as for C<new()> on
+L<DBIx::QuickORM>. With C<'auto'> a failed check is quiet, and the reason is
+kept for the ORM's warning.
+```
+
+Better:
+
+```
+Optional. Lets the connection send several SQL statements in one request.
+Only MySQL, Percona and MariaDB use it.
+
+=over 4
+
+=item * C<1> - Turn multi-statements on. Croak if that fails.
+
+=item * C<0> - Never turn them on.
+
+=item * C<'auto'> - Turn them on if the server allows it. This is the default when not provided.
+
+=back
+
+See C<multi_statements> under L<DBIx::QuickORM/CONSTRUCTION> for what they are used for.
+```
+
+Rebuild the paragraph instead of editing it. Start with what the thing is
+for (section 21). Give one fact per sentence. Use a list when the reader
+picks between values. Introduce a term before using it, or leave it out.
+Move mechanism to the page that owns it and link there.
+
+Search: by reading each paragraph whole, once, at normal speed. Flag it if
+you had to go back. Also flag any sentence over about 30 words, and any
+paragraph of user documentation with more than about five sentences of
+mechanism.

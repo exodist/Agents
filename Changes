@@ -1,5 +1,7 @@
 {{$NEXT}}
 
+    - Add eight discouraged writing structures from owner review feedback, and have the prose auditor rebuild sentences and offer alternative rewrites.
+
     - Run a persistent prose auditor from the first prose change in a session, applying rule-based fixes and bringing taste calls to the user.
 
     - Let comments refer to anything that ships or to a public issue, not to agent documents, and require owner approval for a new comment over five lines.

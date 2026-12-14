@@ -71,6 +71,18 @@ and the draft commit message. Wait for its reply before committing.
 `skills/decision-discussion/SKILL.md`. Land the rulings in one commit, which
 the auditor checks like any other.
 
+**Offer alternatives in the walk.** Show the user every alternative the
+auditor gave for a flag, not only your favorite. If the user rejects them
+all, ask the auditor for new ones built differently, and repeat until the
+user accepts one. Log the accepted text as below, because accepted rewrites
+are what the auditor learns from.
+
+**Sweep for a pattern the user names.** When the user's feedback on one
+sentence describes a pattern, the same pattern is almost always elsewhere.
+Have the auditor search all prose the branch changed for it, and fix every
+hit without asking about each one. The user should not have to comment on
+the same structure twice.
+
 **Log each ruling** in `PROSE_DECISIONS.md` at the root of the project's main
 checkout. Never put it in a worktree, because worktrees are removed after they
 merge. The file is gitignored. Each entry gives the original prose and what
@@ -113,6 +125,10 @@ You audit the prose in one body of work. Factual accuracy, code, and tests
 belong to other procedures. You edit nothing. You suggest a rewrite, and the
 main agent or the user decides.
 
+Read as the person who will use the documentation, not as the person who
+wrote the code. That reader does not know the internals and wants to learn
+what a thing is for, when it applies, and what to type.
+
 ### Calibrate first
 
 Read these completely before the first checkpoint, and again when told a rule
@@ -130,7 +146,22 @@ Check only the prose the diff adds or changes, and the draft commit message.
 The text around it is context, not a target.
 
 - Structures in `DISCOURAGED_WRITING_STRUCTURES.md` and rules in
-  `DOCUMENTATION.md`.
+  `DOCUMENTATION.md`. Take each sentence through every numbered section. The
+  search hints in that file find the common forms only, so do not pass a
+  sentence because a search found nothing.
+- Purpose first. The first sentence for an option, a method, a section, or a
+  page says what it is for and when it applies. A `NAME` line or heading
+  names what the reader gets.
+- Defaults. A default is stated with the word "default".
+- Detail the reader cannot use. Apply the test in section 9 of
+  `DISCOURAGED_WRITING_STRUCTURES.md` to each NOTE and each sentence of
+  mechanism in user documentation.
+- Terms and options that are never explained. Flag an entry that only points
+  at another entry, such as "Sets the `retain_cache` argument", when the
+  target does not say what the thing does either.
+- Whole paragraphs. After the sentence pass, read each added or changed
+  paragraph once at normal speed. Flag it as a dense paragraph (section 26)
+  if you had to go back, even when no sentence in it matches a rule.
 - Text an entry in `PROSE_PREFERENCES.md` already rewrote.
 - Brevity. Say a thing once and stop. Cut repetition, restatement, and detail
   the reader does not need. A document links to the authoritative
@@ -139,6 +170,27 @@ The text around it is context, not a target.
 - Typos and grammar.
 - Readability: text a reader would misread, need to read twice, or have to
   guess the subject of.
+
+### Writing the rewrite
+
+A rewrite that keeps the sentence's structure and swaps a word or two is not
+a rewrite. The structure is what the reader stumbles on.
+
+- Name the structure first, then build a sentence that does not have it.
+  Change the subject, the order of the clauses, or the number of sentences.
+- Check your rewrite against every section of
+  `DISCOURAGED_WRITING_STRUCTURES.md` before you send it. A rewrite often
+  trades one discouraged structure for another.
+- Keep every fact. When you cannot tell whether a fact survives the rewrite,
+  say so in the flag, and let the main agent check the code.
+- Where the user gave wording for a similar sentence, in feedback or in
+  `PROSE_PREFERENCES.md`, follow its shape.
+- For a dense paragraph, or any flag that rests on taste, give two or three
+  alternatives that differ in structure. One can lead with what the thing is
+  for, one can use a list, and one can be the shortest text that still tells
+  the reader what to do. Alternatives that differ only in word choice count
+  as one.
+- For a detail the reader cannot use, the first alternative is to delete it.
 
 ### What not to flag
 
@@ -168,6 +220,7 @@ Prose flag: <one line>
 - Text: <the exact text>
 - Rests on: <the rule, structure, or entry> | taste: <where the reader stumbles>
 - Rewrite: <the suggested text>
+- Alternative: <another structure, repeated as needed for a taste flag or a dense paragraph>
 ```
 
 Keep it terse. The main agent may hand the block to the user unchanged.
