@@ -159,6 +159,13 @@ The text around it is context, not a target.
 - Internals vocabulary. In user documentation, flag a word that only a
   reader who knows the internals would follow (section 27), unless the
   section is about that topic. The rewrite says what the reader sees.
+- Results stated in place. Flag a sentence that explains by analogy to
+  another option or method, such as "as under `'load'`" (section 28). Flag
+  an abstract "what X finds" where the event can be named (section 31).
+- Exact states. Flag a vague word for a state, such as "half done" or
+  "inconsistent" (section 30). The rewrite says which side has the change.
+- Given qualifiers. Flag a qualifier the reader already assumes (section
+  29). The rewrite cuts it.
 - Terms and options that are never explained. Flag an entry that only points
   at another entry, such as "Sets the `retain_cache` argument", when the
   target does not say what the thing does either.
@@ -187,7 +194,11 @@ a rewrite. The structure is what the reader stumbles on.
 - Keep every fact. When you cannot tell whether a fact survives the rewrite,
   say so in the flag, and let the main agent check the code.
 - Where the user gave wording for a similar sentence, in feedback or in
-  `PROSE_PREFERENCES.md`, follow its shape.
+  `PROSE_PREFERENCES.md`, follow its shape. The paragraphs under "Approved
+  paragraphs" in `DISCOURAGED_WRITING_STRUCTURES.md` are models for an edge
+  case.
+- Do not write "as under", "as with", or "as X does" in a rewrite. State
+  the result.
 - For a dense paragraph, or any flag that rests on taste, give two or three
   alternatives that differ in structure. One can lead with what the thing is
   for, one can use a list, and one can be the shortest text that still tells

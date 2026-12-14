@@ -13,6 +13,51 @@ for the next reader to judge whether the situation has changed.
 
 ---
 
+## 2026-12-13 — Four more discouraged structures from the dense-paragraph walk
+
+**Ruling: documentation states a result where it is needed instead of
+pointing at another option, drops qualifiers the reader already assumes,
+says which side holds a change instead of using a vague word for the state,
+and names an event plainly. These are sections 28 to 31 of
+`DISCOURAGED_WRITING_STRUCTURES.md`. Two paragraphs the owner approved in
+the same walk are kept there as models.**
+
+The owner was walking rewrites of dense paragraphs. Each quote is the
+owner's, as written.
+
+On "You get a row ... marked deleted, as under 'load'":
+
+> "As under 'load'" - I do not like this pattern.
+
+On "the sequence owned by the column":
+
+> "Owned by the column" is not needed, it is given, and the extra detail
+> requires extra thinking.
+
+On "If a write must not be left half done":
+
+> I think "left half done" is my problem. I think we need to phrase around
+> "done on the database, but not reflected in the ORM due to error" or
+> similar.
+
+On "the ORM does not croak because of what the read finds":
+
+> "Because of what the read finds" - this phrasing bothers me in this
+> context
+
+The owner's own draft for that sentence was "the orm will not croak as the
+result of a successful write but failed read-back, but you may be left with
+a row object that is marked invalid by one or more mechanisms requiring a
+refresh or other operation to fix the row".
+
+Implementer choices, not owner rulings: the names, wording, and search hints
+of sections 28 to 31, the exception for a comparison every reader already
+knows, every example row the owner did not comment on, and the choice to
+keep the two approved paragraphs in a section of their own.
+
+Revisit if: stating every result in place makes entries repeat each other
+at length, against the rule to keep one authoritative explanation.
+
 ## 2026-12-13 — User documentation does not lean on internals vocabulary
 
 **Ruling: user documentation says what the reader sees, in words the reader

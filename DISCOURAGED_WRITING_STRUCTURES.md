@@ -179,7 +179,8 @@ reader write different code, expect a different result, or pay a different
 cost because of it? If not, cut it. If so, state the result or the cost, not
 the steps the code takes to get there. State it in words the reader already
 knows (section 27). A note that only a reader who knows the internals can
-follow fails the test.
+follow fails the test. Apply the same test to single words. A qualifier that
+the reader already assumes fails it (section 29).
 
 | Discouraged | Better |
 |---|---|
@@ -609,3 +610,115 @@ caching, once that page has explained them.
 Search: `lookup table`, `row state`, `canonical`, `canon`, `held`, `marks`,
 `marked`, `the cache`, `cached rows`, and the names of internal flags, in
 any section whose subject is something else.
+
+## 28. Explaining by analogy to another option or method
+
+The text says a thing behaves "as under" another option, "as with" another
+setting, or "as" another method does, and never states the result. The
+reader has to find the other entry, learn it, and carry the answer back.
+Often the reader does not know the other entry either.
+
+| Discouraged | Better |
+|---|---|
+| You get a row marked deleted, as under `C<'load'>`. | You get a row object that reports `C<was_deleted()>` as true. |
+| `C<delete()>` croaks as `C<update()>` does. | `C<delete()>` croaks if the row is not in the database or has no primary key. |
+| With the key set by `C<sql()>`, the insert behaves as in the item above. | With the key set by `C<sql()>`, the row is written and the returned row has no primary key. |
+| Whether writes read their row back in a batch, as for `C<new()>` on the ORM. | Lets the connection send several SQL statements in one request. |
+
+State the result here, in full. Add a link when the other entry has more
+detail the reader may want, but the sentence must stand without it.
+
+A comparison to something every reader already knows is fine: "You get the
+row, the same as if you had fetched it."
+
+Search: `as under`, `as with`, `as for`, `as in the`, `the same as`, `like
+C<`, and `as C<` followed later by `does`, `do`, or `takes`.
+
+## 29. A qualifier the reader already assumes
+
+A noun carries a qualifier that is true but given, so it tells the reader
+nothing. The reader still stops to work out why it was said, and whether
+some other case exists.
+
+| Discouraged | Better |
+|---|---|
+| the current value of the sequence owned by the column | the current value of the column's sequence |
+| The ORM reads the row back from the database it was written to. | The ORM reads the row back. |
+| Returns the name of the table as a string of characters. | Returns the name of the table. |
+
+Cut the qualifier. Keep one only when a second case really exists and the
+reader could confuse the two.
+
+Search: by reading. Look at each `owned by`, `that belongs to`, `of its
+own`, `in question`, and each trailing `that it ...` clause, and ask whether
+the sentence means anything different without it.
+
+## 30. A vague word for a state
+
+A loose word such as "half done", "partial", "inconsistent", "out of sync",
+or "broken" stands in for a state that has two sides. The reader cannot tell
+which side has the change and which does not.
+
+| Discouraged | Better |
+|---|---|
+| If a write must not be left half done, make it inside `C<txn()>`. | An error while reading the batch's results can leave the write done in the database, but not reflected in the ORM. To rule that out, make the write inside `C<txn()>`. |
+| The cache may be inconsistent after an error. | After an error, the row object may still hold the old values while the database holds the new ones. |
+
+Name both sides and say what each one holds: the database has the write,
+and the ORM does not have the row.
+
+Search: `half`, `partial`, `partially`, `inconsistent`, `out of sync`,
+`broken`, `bad state`, and `undefined state`.
+
+## 31. "What X finds" in place of the event
+
+The text points at an event through an abstract clause, such as "what the
+read finds", "what the server says", or "how the call ends". The reader has
+to guess which event is meant.
+
+| Discouraged | Better |
+|---|---|
+| The ORM does not croak because of what the read finds. | A successful write never croaks because the read-back failed. |
+| What happens next depends on what the scan sees. | If the scan finds the table, the ORM uses it. If not, `C<new()>` croaks. |
+
+Name the event with plain words for what happened: a successful write, a
+failed read-back, a missing row. Then say what the reader is left with.
+
+Search: `what the`, `what a`, `what its`, and `how the` followed by a verb
+such as `finds`, `says`, `sees`, `returns`, or `ends`.
+
+## Approved paragraphs
+
+The owner approved these two paragraphs after several rounds. Use them as
+models for user documentation about an edge case. Each one names the events
+plainly, says which side holds what, tells the reader what to do, and
+states its one exception last.
+
+```
+An error while reading the batch's results can leave the write done in
+the database, but not reflected in the ORM. To rule that out, make the
+write inside C<txn()>.
+
+Outside a transaction, the batch runs in a transaction of its own. If a
+statement in the batch fails, the server stops there, the write is
+rolled back, and you get the error.
+
+There is one exception. The server can finish the whole batch,
+including its C<COMMIT>, before Perl has read the results. If Perl then
+fails while reading them, such as a C<die> in a signal handler, the write
+is committed in the database, but the ORM never gets the row, and you
+get the error.
+
+Inside a transaction or savepoint, the error is handled like any other
+failed statement (L<DBIx::QuickORM::Manual::Transactions/A FAILED STATEMENT>).
+```
+
+```
+A successful write never croaks because the read-back failed. Instead,
+the row object you get back may need fixing before you can use it: it
+may report C<was_deleted()> as true, or have no primary key. See
+L</LOAD AND LOAD_TXN> and L</READING THE KEY> for what to do in each case.
+
+The one exception is an insert under C<'load_txn'> outside a transaction.
+If its key cannot be read, it croaks, and the insert is rolled back.
+```

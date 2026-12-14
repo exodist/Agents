@@ -1,5 +1,7 @@
 {{$NEXT}}
 
+    - Discourage explaining by analogy to another option, qualifiers the reader already assumes, vague words for a state, and "what X finds" in place of the event.
+
     - Discourage internals vocabulary in user documentation, and use the owner's chosen paragraph as the good example for a dense paragraph.
 
     - Add eight discouraged writing structures from owner review feedback, and have the prose auditor rebuild sentences and offer alternative rewrites.
