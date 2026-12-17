@@ -1,5 +1,7 @@
 {{$NEXT}}
 
+    - Put several grouped conditions in a comment on bulleted lines under a short lead-in, not in one run-on sentence.
+
     - Ban explaining by analogy to another option or method in all prose, and let documentation use terms a project defines as public, linking to a glossary.
 
     - Discourage explaining by analogy to another option, qualifiers the reader already assumes, vague words for a state, and "what X finds" in place of the event.

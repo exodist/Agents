@@ -144,6 +144,44 @@ with maintained code and must justify that cost.
   agent wrote must be shortened, however old it is. To find one, run
   `git blame` and look for an AI `Co-Authored-By` trailer on the commit that
   wrote the line.
+- When a comment lists several conditions that must all hold, or several
+  alternatives, put each on its own bulleted line under a short lead-in. One
+  run-on sentence that joins them with commas and "and" is hard to parse.
+
+  Before:
+
+  ```perl
+  # When the call gives no list, the table's or the connection's list starts with 'returning' or 'as_given', and the
+  # database has INSERT RETURNING, use that first entry without calling _read_back(). _read_back() returns that entry
+  # in this case too.
+  ```
+
+  After:
+
+  ```perl
+  # Use the first read_back entry directly, without calling _read_back(), when all of these hold:
+  #   - the call gave no read_back list
+  #   - the table's list, or else the connection's, starts with 'returning' or 'as_given'
+  #   - the database has INSERT RETURNING
+  # _read_back() would return the same entry, so this only saves the call.
+  ```
+
+  Before:
+
+  ```perl
+  # When the call gives no list, and the table's or the connection's list starts with 'returning', the entry is
+  # 'returning' if the database has UPDATE RETURNING. This skips the call to _read_back().
+  ```
+
+  After:
+
+  ```perl
+  # Use 'returning' directly, without calling _read_back(), when all of these hold:
+  #   - the call gave no read_back list
+  #   - the table's list, or else the connection's, starts with 'returning'
+  #   - the database has UPDATE RETURNING
+  ```
+
 - Each comment stands alone. Do not write "as above", "see below", or another
   reference to a separate comment. Repeating a fact from elsewhere is fine
   when it keeps the comment self-contained.
