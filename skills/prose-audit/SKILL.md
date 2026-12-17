@@ -28,9 +28,13 @@ Prose here is anything a person reads:
 - Error messages, warnings, and command-line help and usage text.
 - Test descriptions.
 - Commit messages and `Changes` entries.
-- Committed agent-facing Markdown, such as `AGENTS.md` and `AI_DOCS/`.
+- Committed agent-facing Markdown that people also read, such as
+  `AGENTS.md`.
 
-Uncommitted working files and chat replies are not audited.
+Uncommitted working files and chat replies are not audited. Neither are
+documents written only for agents, such as handoff plans, implementation
+briefs, and `AI_DOCS/`. Audit one of these when a person asks, because they plan to read
+it.
 
 ## The main agent's duties
 

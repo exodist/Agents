@@ -437,8 +437,10 @@ roads-not-taken context.
 
 From the first change in a session that adds or rewrites prose, a persistent
 prose auditor checks the prose in each commit before it is made. Changes that
-only fix typos, whitespace, or links do not start one. Read
-`skills/prose-audit/SKILL.md` before the first prose change.
+only fix typos, whitespace, or links do not start one. Documents written
+only for agents, such as handoff plans, implementation briefs, and
+`AI_DOCS/`, are not audited unless a person asks. Read `skills/prose-audit/SKILL.md` before the
+first prose change.
 
 ---
 
