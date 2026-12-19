@@ -1,5 +1,7 @@
 {{$NEXT}}
 
+    - Give a feature its own documentation section when its entry needs more than 5 notes, or a note needs a full paragraph that cannot be split.
+
     - Put several grouped conditions in a comment on bulleted lines under a short lead-in, not in one run-on sentence.
 
     - Ban explaining by analogy to another option or method in all prose, and let documentation use terms a project defines as public, linking to a glossary.

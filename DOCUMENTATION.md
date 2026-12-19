@@ -244,6 +244,10 @@ Never reference an uncommitted document from maintained code.
   bullets in one list, and neither form renders bold.
 - Number `NOTES` lists: `=item 1.` alone on its line, then the note as its
   own paragraph, so notes can be named by number and do not render bold.
+- When a method or argument needs more than 5 notes, or a note needs a full
+  paragraph that cannot be split, the feature may need its own section. Cut
+  the entry to a brief description, one line per key or option, and a link to
+  that section, then move the detail there.
 - Keep implementation detail out unless a caller would be surprised, such as
   an important side effect.
 - POD must not reference any `.md` file or any AI/agent document, even when
