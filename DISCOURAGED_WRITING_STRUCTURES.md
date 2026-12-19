@@ -709,6 +709,25 @@ failed read-back, a missing row. Then say what the reader is left with.
 Search: `what the`, `what a`, `what its`, and `how the` followed by a verb
 such as `finds`, `says`, `sees`, `returns`, or `ends`.
 
+## 32. A heading written as a clipped indirect question
+
+A heading reads like the tail of a sentence, such as "Which class a table
+gets" or "How the namespace is chosen". Readers often open a section to
+answer a question, and a clipped clause makes them rebuild that question
+before they can tell whether the section answers it.
+
+| Discouraged | Better |
+|---|---|
+| `=head2 WHICH CLASS A TABLE GETS` | `=head2 WHICH CLASS DOES A TABLE GET` |
+| `## How the namespace is chosen` | `## How is the namespace chosen?` |
+
+Write the heading as the question the reader is trying to answer. A plain
+noun phrase also works when the section is not answering a question, such
+as `CREATED CLASSES`.
+
+Search: headings that start with `which`, `how`, `what`, `when`, `why`, or
+`where` and do not read as a question.
+
 ## Approved paragraphs
 
 The owner approved these two paragraphs after several rounds. Use them as

@@ -1,5 +1,7 @@
 {{$NEXT}}
 
+    - Discourage headings written as clipped indirect questions, and write them as the question the reader is trying to answer.
+
     - Give a feature its own documentation section when its entry needs more than 5 notes, or a note needs a full paragraph that cannot be split.
 
     - Put several grouped conditions in a comment on bulleted lines under a short lead-in, not in one run-on sentence.
