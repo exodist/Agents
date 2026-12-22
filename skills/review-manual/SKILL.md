@@ -45,6 +45,11 @@ Read these before writing:
 - Lab notes, auditor reports, and the agent's memory for the problems hit
   along the way.
 
+Plan and design notes go stale as the work changes direction. Take what the
+branch does from its code and documentation at the head, and use notes only
+for why it does it. After a history squash, notes, memory, and even
+`Changes` may name methods that existed only in the middle of the branch.
+
 ## Structure
 
 Order the sections so that no section depends on a later one:
@@ -68,6 +73,12 @@ The top of the page holds:
   may sit in a neighboring commit.
 - One diagram taken from the subject, such as a wire format or a component
   map.
+- For a refactor that moves code, where the code went: lines of code, with
+  no documentation, comments, or blank lines, per module before and after,
+  grouped into modules that shrank, modules that grew, and new modules.
+  Where the refactor removes a pattern, such as branches on a database name,
+  count it before and after. One before and after code pair shows the
+  pattern best.
 - A map of the sections, each with the commits that hold most of it.
 
 ## Writing
@@ -81,6 +92,27 @@ The top of the page holds:
   `PROSE_PREFERENCES.md`. The reader is the owner, who knows the base
   version but did not write the change, so internals vocabulary is expected
   where a section explains how the code works.
+
+## Show the real documentation
+
+Where the branch changed the project's own documentation, such as POD,
+show that documentation in the section it belongs to, so the owner reviews
+the docs as shipped next to the explanation:
+
+- Render it the way readers see it, such as POD converted to HTML, not as
+  source.
+- Mark each block plainly as the project's documentation, styled apart from
+  the manual's own text.
+- Highlight the paragraphs that differ from the base branch, in a style used
+  nowhere else on the page. Compare each paragraph with the base copy of the
+  same file, ignoring whitespace.
+- Label a new module as new, and highlight nothing in it.
+- Show the changed items and headings, not whole files. Leave out name,
+  author, and license sections.
+- Collapse a long block behind a line that names the file, the items, and
+  how many paragraphs changed.
+- Generate the blocks from the files with a script, so they match the
+  branch. Rebuild them after any change to the branch.
 
 ## Check it
 
@@ -97,7 +129,13 @@ Spawn two agents in parallel, each with fresh context:
   numbers. It runs each code sample and error case it can, on every backend
   or configuration the project has. It also reports what the manual omits
   that a reviewer of the code, architecture, or interfaces needs. It never
-  modifies the worktree.
+  modifies the worktree. Tell it to check these too:
+  - Each method or option the manual says was removed, renamed, or replaced
+    exists on the base branch. A name that exists on neither the base nor
+    the head came from the middle of a squashed branch.
+  - Each bug the manual lists as fixed exists on the base branch. A bug the
+    branch added and then fixed is a gotcha, not a fix.
+  - The branch's own `Changes` entries, for the same leaked names.
 
 Settle every flag yourself:
 
