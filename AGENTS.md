@@ -168,6 +168,7 @@ that kind of work**, the same way you would read a runbook:
 | `~/projects/Agents/skills/prose-audit/SKILL.md` | The first change in a session that adds or rewrites prose. |
 | `~/projects/Agents/skills/dzil-audit/SKILL.md` | Touching `dist.ini`, packaging, or adding a dependency. |
 | `~/projects/Agents/skills/perl-project-align/SKILL.md` | Setting up a new project or auditing one for drift. |
+| `~/projects/Agents/skills/review-manual/SKILL.md` | Writing a manual of a branch's changes for the owner to review from, when the owner asks. |
 | `~/projects/Agents/CPAN_TESTERS.md` | Querying or analyzing CPAN Testers reports. |
 | `~/projects/Agents/LAB.md` | Testing on another platform. The lab exists only on some machines; the file says how to tell. |
 

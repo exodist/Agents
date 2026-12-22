@@ -132,6 +132,7 @@ copy here first, then re-copy — the project copies are expected to match.
 | `prose-audit` | Checking the prose in each commit against the shared writing rules. |
 | `dzil-audit` | Checking or changing a distribution's packaging and release setup. |
 | `perl-project-align` | Bootstrapping a new project, or auditing an existing one for drift. |
+| `review-manual` | Writing a manual of a branch's changes for the owner to review from. |
 
 ## Templates
 
