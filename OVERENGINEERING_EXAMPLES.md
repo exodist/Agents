@@ -80,3 +80,17 @@ hand; do not decide a new tradeoff merely because it resembles an example.
   field access load it unless the current write already returns trusted data.
 - **Why:** Mandatory eager reads would add query and implementation cost to all
   writes to solve a need that can be handled on demand.
+
+## Strict validation of arguments from programmers
+
+- **Situation:** An argument holding seconds was checked with a numeric
+  heuristic, a lower bound and a guard against infinity. Other checks
+  repeated an error the JSON encoder already raised, or guarded internal
+  calls whose callers pass literals.
+- **Ruling:** Treat validation of a programmer's arguments as a cheap safety
+  net. A short pattern such as `m/^\d+(?:\.\d+)?\z/` is enough for seconds.
+  Leave out a check when wrong input already fails with a clear exception.
+  Validate strictly only untrusted input, such as web forms or anything open
+  to injection.
+- **Why:** Each elaborate check costs code, tests and time on every call. A
+  wrong value from a programmer usually raises an exception soon after.

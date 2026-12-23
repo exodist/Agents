@@ -106,6 +106,14 @@ Read these before the first checkpoint:
   the job.
 - **Speculative support.** Edge cases with no evidence they occur, handled
   instead of documented as unsupported or rejected with a clear exception.
+- **Validation past a safety net.** A check that is stricter or costlier than
+  an argument from a programmer warrants. Examples: a numeric
+  heuristic and range guards where a short pattern would do, a check that
+  repeats an error a dependency already raises, or a check on an internal call
+  whose callers pass literals. A check earns its place when it is cheap and a
+  wrong value would otherwise give a wrong result or a failure far from the
+  mistake. Untrusted input, such as web forms or anything open to injection,
+  is outside this item.
 - **Review fixes that grow the work.** A fix list that adds behavior or
   machinery rather than correcting the requested behavior.
 - **Drift.** The work moving away from what the user said earlier in the
