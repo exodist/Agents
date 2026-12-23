@@ -206,7 +206,7 @@ sub capture_stderr {
 
 sub scope_command {
     my ($unit, $size) = @_;
-    return ('systemd-run', '--user', '--scope', '--quiet', "--unit=$unit", '-p', "MemoryMax=$size", '-p', 'MemorySwapMax=0', '--');
+    return ('systemd-run', '--user', '--scope', '--quiet', "--unit=$unit", '-p', "MemoryMax=$size", '-p', 'MemorySwapMax=0', '-p', 'TimeoutStopSec=5s', '--');
 }
 
 # memory.peak is a high-water mark, so the last read before the scope
@@ -242,6 +242,36 @@ sub report_memory_kill {
     print STDERR "agent-test-lock: the run hit the memory cap ($opt{memory_max}) and was killed. This is not an ordinary test failure.\n";
     system('systemctl', '--user', 'reset-failed', "$unit.scope");
     return 1;
+}
+
+# Daemons a suite starts (postgres via pg_ctl, mysqld, ...) leave the process
+# group, so the run's own kill misses them, but they stay in the scope. Left
+# there they hold it open until logout, and at shutdown postgres takes SIGTERM
+# as a smart shutdown and stalls the user manager for its full stop timeout.
+# The run is over, so whatever is left is a leak: kill it outright.
+sub reap_scope {
+    my ($unit) = @_;
+
+    my $state = `systemctl --user show -p ActiveState --value $unit.scope 2>/dev/null` // '';
+    chomp $state;
+    return unless $state eq 'active' || $state eq 'deactivating';
+
+    my @left = scope_pids($unit);
+    print STDERR "agent-test-lock: killing " . scalar(@left) . " process(es) the run left behind in $unit.scope\n"
+        if @left && !$opt{quiet};
+
+    system("systemctl --user kill --signal=SIGKILL $unit.scope >/dev/null 2>&1");
+    system("systemctl --user reset-failed $unit.scope >/dev/null 2>&1");
+    return;
+}
+
+sub scope_pids {
+    my ($unit) = @_;
+    my $cgroup = `systemctl --user show -p ControlGroup --value $unit.scope 2>/dev/null` // '';
+    chomp $cgroup;
+    return () unless length $cgroup;
+    open(my $fh, '<', "/sys/fs/cgroup$cgroup/cgroup.procs") or return ();
+    return grep { /^\d+$/ } map { chomp; $_ } <$fh>;
 }
 
 # }}} Memory cap
@@ -359,6 +389,8 @@ sub run_command {
         # understate what the run needed.
         my $killed = $status && report_memory_kill($scope);
         print STDERR "agent-test-lock: memory peak " . human_size($peak) . " (cap $opt{memory_max})\n" if defined $peak && !$killed;
+
+        reap_scope($scope);
     }
 
     return $EXIT_TIMEOUT if $timed_out;
