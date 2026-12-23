@@ -94,3 +94,12 @@ hand; do not decide a new tradeoff merely because it resembles an example.
   to injection.
 - **Why:** Each elaborate check costs code, tests and time on every call. A
   wrong value from a programmer usually raises an exception soon after.
+
+## Test-time checks in runtime code
+
+- **Situation:** A function that returns the platform class for the running
+  system loaded every platform class, so a role's required-method check ran
+  against each class on every machine.
+- **Ruling:** Load only the class the system uses. The tests load every class
+  and run the check.
+- **Why:** Every caller paid at runtime for a check that only developers need.

@@ -133,6 +133,12 @@ with maintained code and must justify that cost.
 - A useful comment records a non-obvious reason, hidden constraint, subtle
   invariant, necessary workaround, surprising behavior, or durable external
   contract.
+- State the problem before the solution. Say what would go wrong without the
+  code, then how the code prevents it. A comment that describes the mechanism
+  first leaves the reader guessing why it exists.
+- A comment on a workaround names what it works around: the dependency, the
+  version, the bug, and the upstream ticket when there is one. The next reader
+  can then tell when the workaround can go.
 - Write the reason, not the investigation. Record a rejected path only when
   the deviation is critical and likely to be mistakenly reversed.
 - Be as brief as the point allows. One line is usual, and two or three are

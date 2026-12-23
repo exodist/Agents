@@ -182,6 +182,11 @@ sub another {
 # }}} This is where the doohickey is implemented
 ```
 
+A `}}}` anywhere in code closes the open fold, so keep that sequence out of
+code inside a fold. Do not change what the code does to avoid it. Add
+whitespace instead, as in `{ %{$x} }`, and wrap the line in perltidy's `#<<<`
+and `#>>>` markers so perltidy keeps the spaces.
+
 Do not reorder across groups to put a 1-liner first when that breaks the
 grouping.
 
