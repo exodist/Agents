@@ -13,6 +13,25 @@ for the next reader to judge whether the situation has changed.
 
 ---
 
+## 2026-12-23 — Only branches keep a ledger of bugs and rulings
+
+**Ruling: the complexity auditor uses `RULINGS.md`, the git history, and
+review documents to find systems with a high maintenance burden. The primary
+branch gets no separate ledger. A branch whose history may be squashed or
+consolidated keeps an untracked ledger, which is discarded at merge. A resume
+file for the branch may point to it.**
+
+A permanent ledger would need upkeep in every project and would repeat
+`RULINGS.md`. On a branch, squashing removes the fix commits, so the bugs they
+fixed would otherwise leave no record.
+
+Implementer choices, not owner rulings: the file name, its place at the
+worktree root, its line format, and three related rulings as the prompt to
+look closer.
+
+Revisit if: the auditor misses a costly system because its bugs were
+discarded with a branch ledger.
+
 ## 2026-12-14 — Analogy by reference is not used anywhere
 
 **Ruling: no prose explains a thing by analogy to another option or method,

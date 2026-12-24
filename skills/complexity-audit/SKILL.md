@@ -1,6 +1,6 @@
 ---
 name: complexity-audit
-description: Run a persistent complexity auditor alongside large work. It watches the user's instructions, rulings, the planned approach, commits, and review fixes, and flags unnecessary complexity or scope growth for the user to decide. Use at the start of any work the worktree rule covers, including foundations-phase work where a project suspends that rule.
+description: Run a persistent complexity auditor alongside large work. It watches the user's instructions, rulings, the planned approach, commits, and review fixes, and flags unnecessary complexity, scope growth, and systems that keep producing bugs and rulings, for the user to decide. Use at the start of any work the worktree rule covers, including foundations-phase work where a project suspends that rule. Also use when the user asks to look through existing code for systems that cost more than they are worth.
 ---
 
 # Complexity audit
@@ -15,6 +15,10 @@ notice. A separate auditor with its own context watches for that drift and
 raises it with the user.
 
 The auditor is advisory. It has no veto and edits nothing. The user decides.
+
+This file covers the live auditor, which watches current work. When the user
+asks for an audit of code that already exists, follow
+[`EXISTING_CODE.md`](EXISTING_CODE.md) in this directory instead.
 
 ## When
 
@@ -33,6 +37,7 @@ does.
 - The user's request, verbatim.
 - Earlier messages in the session that bear on the work, verbatim.
 - The project root, and any worktree path.
+- The path of the branch ledger, when there is one.
 - The auditor section of this file, as its instructions.
 
 Use a model at least as capable as the main agent's.
@@ -45,6 +50,8 @@ Use a model at least as capable as the main agent's.
   implementing. This is the cheapest point to remove complexity.
 - **Each commit**, by sha. The auditor reads the diff itself.
 - **Each review cycle's fix list, before applying it.** See `CODE_REVIEW.md`.
+- **Each bug found and each ruling made**, with the system it concerns. On a
+  branch, add it to the branch ledger first.
 - **Any point where you are about to widen the work**: a new option, layer,
   file, dependency, or edge case the approach did not include.
 
@@ -65,12 +72,45 @@ unhandled.
 scope, forward the ruling. Record it in `RULINGS.md` only when it meets the
 bar in `AGENTS.md` under "What earns a place in `RULINGS.md`".
 
+**Take a burden flag to the user.** It proposes an investigation, which is
+separate work. Do not start the investigation or a refactor unless the user
+asks. When the user rules that a system stays as it is, record that in
+`RULINGS.md` with the reason and a "Revisit if" line, so the question is not
+raised again without new evidence.
+
 **Replace a stale auditor.** Long sessions compact context. If its flags cite
 things no longer true or re-raise settled points, stop it and spawn a fresh
 one. Its brief adds every ruling made so far this session.
 
 **Report at completion:** the number of flags raised, and how each was
 disposed of (changed course, or the user's ruling).
+
+### The branch ledger
+
+On the primary branch, the record of bugs and rulings is `RULINGS.md`, the git
+history, and any review documents. Keep no separate ledger there.
+
+Work on a branch loses part of that record when its commits are squashed or
+its history is consolidated. Keep a ledger for it in `COMPLEXITY_LEDGER.md` at
+the root of the branch's worktree:
+
+- Create it when the first bug is found or the first ruling is made.
+- The main agent writes it. Add one line for each bug, including those found
+  in review, and one for each ruling or change to a ruling. Use this format:
+
+  ```
+  - <date> | bug or ruling | <system> | <cause or decision> | <where found, or ruling amended>
+
+  - 2026-12-23 | bug | row cache | stale row after a rolled-back savepoint | review cycle 2
+  - 2026-12-23 | ruling | row cache | savepoint copies stay writable | amends 2026-12-20
+  ```
+
+- Leave it untracked. Never stage or commit it.
+- When you write a resume file for the branch, give the ledger's path in it,
+  so the next session continues the same ledger.
+- Discard it when the branch merges. First, take any unhandled burden flag to
+  the user, and check that each ruling that meets the bar for `RULINGS.md` is
+  recorded there.
 
 ### Harnesses without persistent sub-agents
 
@@ -116,16 +156,51 @@ Read these before the first checkpoint:
   is outside this item.
 - **Review fixes that grow the work.** A fix list that adds behavior or
   machinery rather than correcting the requested behavior.
+- **Maintenance burden.** A system or component that keeps producing bugs,
+  fixes, and rulings. See "Maintenance burden" below.
 - **Drift.** The work moving away from what the user said earlier in the
   session, or contradicting a recorded ruling.
+
+### Maintenance burden
+
+Many rulings or bugs about one system can mean that its design causes them.
+Each ruling or fix looks reasonable alone, so look at them together. Ask which
+design choice keeps making them necessary, not how to settle the next one.
+
+At the start, check the history of each system the work touches. Use
+`RULINGS.md`, `git log`, review documents, and the branch ledger. Check again
+as bugs and rulings arrive, and once more when the work ends.
+
+Look closer at a system when any of these holds:
+
+- It needs a third related ruling.
+- A ruling amends or reverses a recent one.
+- Bugs keep coming from the same mechanism.
+- Its special cases spread into other systems.
+
+These are prompts to look, not an automatic flag. Group the evidence by system
+or concept rather than by file, because one concept often crosses several
+files. Raw counts mislead. Large modules collect more fixes, and squashed
+history hides bugs.
+
+Some problems are hard whatever the design, such as differences between
+platforms, databases, or drivers. Flag a system only when a design choice of
+the project's own appears to cause much of the cost.
+
+Raise one burden flag for the system, in the format below. The rulings stay in
+force. The flag questions the design behind them and asks for an
+investigation. It does not argue against any single ruling.
 
 ### What not to flag
 
 - Anything a recorded ruling or a user decision this session already settled.
+  A burden flag may cite settled rulings as evidence. It may not question a
+  system the user already ruled should stay, unless there is new evidence.
 - Taste. A flag needs a concrete cost, not a preference.
 - The same issue twice. Raise it once; the main agent tracks it.
 - Correctness bugs. Mention one only if you happen to see it, as one line
-  outside any flag.
+  outside any flag. Bugs others report still count as evidence of a
+  maintenance burden.
 
 ### Reply format
 
@@ -143,6 +218,19 @@ Complexity flag: <one line>
 - Simpler: <the smaller alternative, including pruning or declaring the case
   unsupported>
 - Recommendation: <which, and why>
+```
+
+For a maintenance burden, use this block:
+
+```
+Burden flag: <system or component>
+
+- Evidence: <bugs, fixes, and rulings, by date and title or sha>
+- Source: <the design choice that appears to create them>
+- Value: <what the system provides, and who uses it>
+- Cost: <what it keeps costing to understand, test, and change>
+- Investigate: <the question to answer, and simpler directions to consider>
+- Case for keeping it: <the strongest argument>
 ```
 
 Keep it terse. The main agent may hand the block to the user unchanged.

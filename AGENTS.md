@@ -165,6 +165,7 @@ that kind of work**, the same way you would read a runbook:
 | `~/projects/Agents/skills/perl-test-run/SKILL.md` | Running a suite, or diagnosing a hang, leak, or OOM. |
 | `~/projects/Agents/skills/decision-discussion/SKILL.md` | Walking pending decisions past the user. |
 | `~/projects/Agents/skills/complexity-audit/SKILL.md` | Starting work the worktree rule covers. |
+| `~/projects/Agents/skills/complexity-audit/EXISTING_CODE.md` | Auditing existing code for systems that cost more than they are worth, when the user asks. |
 | `~/projects/Agents/skills/prose-audit/SKILL.md` | The first change in a session that adds or rewrites prose. |
 | `~/projects/Agents/skills/dzil-audit/SKILL.md` | Touching `dist.ini`, packaging, or adding a dependency. |
 | `~/projects/Agents/skills/perl-project-align/SKILL.md` | Setting up a new project or auditing one for drift. |
@@ -311,10 +312,15 @@ name.
 Work the worktree rule covers runs with a persistent complexity auditor: a
 separate agent, spawned once per session, that watches the user's
 instructions, recorded rulings, the planned approach, each commit, and each
-review fix list, and flags unnecessary complexity or scope growth. This
-applies even where a project suspends the worktree rule for a foundations
-phase. The auditor is advisory; every flag either changes course or goes to
-the user. Read `skills/complexity-audit/SKILL.md` before starting such work.
+review fix list, and flags unnecessary complexity or scope growth. It also
+flags a system that keeps producing bugs and rulings, so the user can decide
+whether to investigate a simpler design. The auditor is required even where a
+project suspends the worktree rule for a foundations phase. The auditor is
+advisory; every flag either changes course or goes to the user. Read
+`skills/complexity-audit/SKILL.md` before starting such work.
+
+When the user asks for an audit of existing code for unnecessary complexity,
+follow `skills/complexity-audit/EXISTING_CODE.md`.
 
 ---
 
