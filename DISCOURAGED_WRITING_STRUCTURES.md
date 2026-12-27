@@ -728,6 +728,22 @@ as `CREATED CLASSES`.
 Search: headings that start with `which`, `how`, `what`, `when`, `why`, or
 `where` and do not read as a question.
 
+## 33. An instruction in terms the reader does not know
+
+The sentence tells the reader to do something, but uses names it has not
+explained, and does not say what happens otherwise. The reader cannot tell
+what to do or why it matters.
+
+| Discouraged | Better |
+|---|---|
+| Keep the parent's keys to go on using its values. | This dialect includes `sqlite`, so it also uses settings written for SQLite. |
+
+Say what the thing is, then what the reader gets by doing it. Name the real
+thing, such as `sqlite`, instead of its role, such as "the parent's keys".
+
+Search: sentences that start with `Keep`, `Use`, `Pass`, `Set`, or `Start
+with`, and `to go on`.
+
 ## Approved paragraphs
 
 The owner approved these two paragraphs after several rounds. Use them as
