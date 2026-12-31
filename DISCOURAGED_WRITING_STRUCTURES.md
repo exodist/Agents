@@ -14,6 +14,10 @@ These are discouraged, not banned. Keep one only when there is a reason:
 Most of the time none of those holds. When you keep one, name the reason in
 your report to the owner. Put no marker in the text itself.
 
+These rules are for prose you write. They are not a reason to rewrite prose
+that a person wrote. See "Keep prose that a person wrote" in
+`DOCUMENTATION.md`.
+
 Each section shows the structure, a fix, and a way to search for it. The
 searches find the common forms only. A structure also turns up in the middle
 of a sentence and behind other words, so read each sentence against the

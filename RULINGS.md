@@ -13,6 +13,39 @@ for the next reader to judge whether the situation has changed.
 
 ---
 
+## 2026-12-31 — Prose that a person wrote is kept
+
+**Ruling: prose written by a person stays unless it is factually wrong or no
+longer applies. A simple correction is preferred over a rewrite. New examples,
+the prose they need, and documentation that fills gaps are welcome. The layout
+and order may change, but the person's text is kept when it moves.**
+
+The owner, reviewing a documentation branch of Atomic::Pipe:
+
+> I do not like how much human authored prose is replaced with llm prose.
+> Human authored prose should stay unless it is factually inaccurate, and if
+> it can be corrected simply instead of rewritten that is preferred.
+
+Most of that text had already been replaced by an earlier AI commit, so blame
+on the primary branch showed it as AI-written. The original was only in the
+version before that commit.
+
+The owner named AI co-author trailers as the way to tell, and said that lines
+more than a year old can probably be considered human.
+
+The implementer, not the owner, made these choices:
+
+- The cutoff is written as "before 2026" instead of "more than a year old", so
+  that it does not move.
+- Agents look at the version before an AI commit.
+- Comments keep their own rules.
+- The prose audit does not flag the style of a person's prose.
+- Obvious typos, banned words, and forbidden references to other documents are
+  still fixed, with the smallest edit.
+
+Revisit if: AI-assisted commits without a trailer become common, so blame can
+no longer tell who wrote a line.
+
 ## 2026-12-23 — Only branches keep a ledger of bugs and rulings
 
 **Ruling: the complexity auditor uses `RULINGS.md`, the git history, and

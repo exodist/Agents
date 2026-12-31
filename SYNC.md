@@ -49,7 +49,7 @@ ordered arguments and bullet the named ones.
 
 ## 2026-12-01 — Discouraged writing structures
 
-**Action: on the next documentation work, check the prose it touches
+**Action: on the next documentation work, check the AI-written prose it touches
 against `DISCOURAGED_WRITING_STRUCTURES.md` and rewrite what it finds.**
 
 A new shared document lists sentence and layout structures the owner keeps

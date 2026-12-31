@@ -30,6 +30,39 @@ commit or `Changes` entry is required.
   or a word. A semicolon belongs only in code that needs one. In human writing
   it reads as stiff or pedantic, even when it is used correctly.
 
+## Keep prose that a person wrote
+
+Prose written by a person stays. Do not rewrite it to match these rules, a
+template, or the style of the text around it.
+
+- **Wrong:** correct it with the smallest edit that makes it true. Rewrite a
+  passage only when a small edit cannot fix it.
+- **No longer applies:** remove the part that no longer applies, and keep the
+  rest.
+- **Something is missing:** add new text or an example next to it. New
+  examples, the prose they need, and documentation for something that had none
+  are welcome.
+- **The layout changes:** move the text without rewording it.
+
+Obvious typos may be fixed. Banned words and forbidden references to other
+documents are still fixed, with the smallest edit. Rewrite a person's prose
+for style only when the owner asks.
+
+Before you edit existing prose, find out who wrote it with
+`git blame -w -M -C`. A line from before 2026 counts as written by a person.
+A later line counts as AI-written when its commit has a `Co-Authored-By`
+trailer that names an AI, such as Claude, GPT, or Codex. Any other line counts
+as written by a person.
+
+An AI commit may itself have replaced a person's text. Before you rewrite
+AI-written prose, look at the version before that commit. If a person's text
+was there, restore it. Then fix only what is wrong, and remove only what no
+longer applies.
+
+This covers documentation, POD, and other prose that ships or is committed.
+Comments have their own rules under "Comments", and those say when a long one
+may stay.
+
 ## Audience and references
 
 Audience determines content and level of detail. Medium determines whether a

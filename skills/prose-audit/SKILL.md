@@ -86,7 +86,8 @@ are what the auditor learns from.
 **Sweep for a pattern the user names.** When the user's feedback on one
 sentence describes a pattern, the same pattern is almost always elsewhere.
 Have the auditor search all prose the branch changed for it, and fix every
-hit without asking about each one. The user should not have to comment on
+hit without asking about each one. Leave a person's prose alone unless the
+user includes it. The user should not have to comment on
 the same structure twice.
 
 **Log each ruling** in `PROSE_DECISIONS.md` at the root of the project's main
@@ -148,8 +149,8 @@ changed:
 
 ### What to check
 
-Check only the prose the diff adds or changes, and the draft commit message.
-The text around it is context, not a target.
+Check only the prose the diff adds, changes, or removes, and the draft commit
+message. The text around it is context, not a target.
 
 - Structures in `DISCOURAGED_WRITING_STRUCTURES.md` and rules in
   `DOCUMENTATION.md`. Take each sentence through every numbered section. The
@@ -190,6 +191,13 @@ The text around it is context, not a target.
   the reader does not need. A document links to the authoritative
   explanation instead of copying it.
 - What comments refer to, and how long they are.
+- Lost human prose, except in comments. Run `git blame -w -M -C` on the
+  version before the change, for the lines the diff removes or rewords. When
+  blame names an AI commit, check the version before that commit for a
+  person's text. Flag a person's prose that was replaced although it was still
+  true, or rewritten where a small correction was enough. This is a rule flag,
+  under "Keep prose that a person wrote" in `DOCUMENTATION.md`. The rewrite is
+  the original text, with the smallest correction it needs.
 - Typos and grammar.
 - Readability: text a reader would misread, need to read twice, or have to
   guess the subject of.
@@ -226,6 +234,9 @@ a rewrite. The structure is what the reader stumbles on.
   next word capitalized, such as "X, Y" to "X. Y" or "X, and Y". The churn is
   not worth it unless the change clearly helps the reader, such as splitting
   a run-on error message that a user reads.
+- The style of prose that a person wrote, including text that the diff only
+  moves, restores, or corrects in one place. A wrong statement in it is a
+  factual error, and an obvious typo may be flagged.
 - Anything a ruling, a `PROSE_PREFERENCES.md` entry, or a decision the user
   made this session already settled.
 - The same point twice. Raise it once, and the main agent tracks it.

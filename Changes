@@ -1,5 +1,7 @@
 {{$NEXT}}
 
+    - Keep prose that a person wrote, correct it with the smallest edit when it is wrong, and have the prose auditor flag human prose that was replaced.
+
     - Have the complexity auditor flag systems that keep producing bugs and rulings, and add a procedure for auditing existing code.
 
     - Add the review-manual skill, for writing a fact-checked web manual of a branch's changes, with its changed docs highlighted, that the owner reviews from.
